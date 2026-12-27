@@ -319,7 +319,9 @@ footer .brand{color:var(--ink)}
  get.addEventListener("click", e => {
   if (e.timeStamp - counted < 3000) return;
   counted = e.timeStamp;
-  navigator.sendBeacon("https://getteraid-downloads.d-e29.workers.dev", get.href.match(/v([\d.]+)\.exe/)[1] + "-" + document.documentElement.lang);
+  const body = get.href.match(/v([\d.]+)\.exe/)[1] + "-" + document.documentElement.lang;
+  // Not sendBeacon, which ad blockers stop
+  fetch("https://getteraid-downloads.d-e29.workers.dev", {method: "POST", mode: "no-cors", keepalive: true, body}).catch(() => {});
  });
 
  // Copy buttons for the donation addresses
