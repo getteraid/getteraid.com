@@ -266,8 +266,8 @@ footer .brand{color:var(--ink)}
 
 <section id="download"><div class="wrap dl">
  <div><h2>Download Getteraid</h2><p class="lead">Run the setup file and open Getteraid from the Start menu. You don’t need to be an administrator.</p>
-  <a class="btn main" id="get" href="Getteraid-Setup-v1.0.0.exe"><svg aria-hidden="true"><use href="#down"/></svg>Download for Windows</a><p id="soon" role="status"></p></div>
- <dl><div><dt>Version</dt><dd>1.0.0</dd></div><div><dt>File size</dt><dd>32 MB</dd></div><div><dt>Works on</dt><dd>Windows 10 and 11, 64-bit</dd></div><div><dt>First start</dt><dd>Downloads ffmpeg and Deno once, about 140 MB, unless your PC has them</dd></div></dl>
+  <a class="btn main" id="get" href="Getteraid-Setup-v1.1.0.exe"><svg aria-hidden="true"><use href="#down"/></svg>Download for Windows</a><p id="soon" role="status"></p></div>
+ <dl><div><dt>Version</dt><dd>1.1.0</dd></div><div><dt>File size</dt><dd>32 MB</dd></div><div><dt>Works on</dt><dd>Windows 10 and 11, 64-bit</dd></div><div><dt>First start</dt><dd>Downloads ffmpeg and Deno once, about 140 MB, unless your PC has them</dd></div></dl>
 </div></section>
 
 <section id="questions" style="padding-top:0"><div class="wrap faq">
@@ -277,6 +277,7 @@ footer .brand{color:var(--ink)}
   <details><summary>Does the music come from Spotify?</summary><p>No. The song list comes from Spotify and the audio comes from YouTube Music or YouTube, at about 128 kbps. With a cookies.txt file from a YouTube Music Premium account it goes up to 256 kbps. Now and then the match can be a different version of a song.</p></details>
   <details><summary>Which videos and songs may I download?</summary><p>Your own, and those you have permission to save. YouTube’s and Spotify’s terms limit downloading, and copyright rules differ by country, so check what applies to you.</p></details>
   <details><summary>A download stopped working. How do I fix it?</summary><p>Press Check next to yt-dlp, or spotDL for Spotify links, and install the update, then start the download again. The Log page shows what went wrong if it still fails. You can send that text to <a href="mailto:support@getteraid.com">support@getteraid.com</a>.</p></details>
+  <details><summary>How do I get a newer version?</summary><p>Press About in the app, then Check for updates. Version 1.0.0 doesn’t have that button, so download the setup file again to replace it.</p></details>
   <details><summary>How do I remove Getteraid?</summary><p>Uninstall it from Windows Settings, under Apps. Your downloads stay where they are.</p></details>
  </div>
 </div></section>
@@ -297,7 +298,7 @@ footer .brand{color:var(--ink)}
 <script>
 {
  // The setup file. Change this and the version in the download section for each new release
- const SETUP_URL = "Getteraid-Setup-v1.0.0.exe";
+ const SETUP_URL = "Getteraid-Setup-v1.1.0.exe";
  const get = document.getElementById("get");
  if (SETUP_URL) get.href = SETUP_URL;
  else get.addEventListener("click", e => {
