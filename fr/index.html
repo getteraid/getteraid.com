@@ -298,7 +298,7 @@ footer .brand{color:var(--ink)}
  <div>
   <a class="btn main kofi" href="https://ko-fi.com/getteraid" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 9.500h1.500a2.500 2.500 0 0 1 0 5H17M8 2.500V5m5-2.500V5"/></svg>Laisser un pourboire sur Ko-fi</a>
   <div class="coin"><h3>Bitcoin</h3><code id="btc">bc1q3r272nzx3faad5landcle6j2en79xjt5xyxdfm</code><button class="btn" data-copy="btc" aria-label="Copier l’adresse Bitcoin">Copier</button></div>
-  <div class="coin"><h3>Ethereum</h3><code id="eth">0xfBa2D91bFdA3D6408c1710D62065BdDaa018a06e</code><button class="btn" data-copy="eth" aria-label="Copier l’adresse Ethereum">Copier</button></div>
+  <div class="coin"><h3>Ethereum</h3><code id="eth">0xe7F21bd659A6DA0AFDfd7CB5640EAdf5866E33D4</code><button class="btn" data-copy="eth" aria-label="Copier l’adresse Ethereum">Copier</button></div>
   <p class="small">Les paiements en Bitcoin et en Ethereum sont irréversibles. Vérifiez l’adresse avant d’envoyer.</p>
  </div>
 </div></section>
@@ -316,13 +316,16 @@ footer .brand{color:var(--ink)}
  // Copy buttons for the donation addresses
  for (const button of document.querySelectorAll("[data-copy]")) button.addEventListener("click", async () => {
   const code = document.getElementById(button.dataset.copy);
+  let copied = true;
   try {
    await navigator.clipboard.writeText(code.textContent);
-   button.textContent = "Copié";
   } catch {
+   // Browsers only offer the clipboard on secure pages. The older way also works without https.
    getSelection().selectAllChildren(code);
-   button.textContent = "Sélectionné";
+   copied = document.execCommand("copy");
+   if (copied) getSelection().removeAllRanges();
   }
+  button.textContent = copied ? "Copié" : "Sélectionné";
   setTimeout(() => button.textContent = "Copier", 2000);
  });
 
