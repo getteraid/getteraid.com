@@ -132,6 +132,9 @@ TEXT = {
     "Built with yt-dlp, spotDL, ffmpeg and Deno. Getteraid is not affiliated with or endorsed by YouTube, Google or Spotify.": (
         "Créé avec yt-dlp, spotDL, ffmpeg et Deno. Getteraid n’est ni affilié à YouTube, Google ou Spotify, ni approuvé par eux.",
         "Creado con yt-dlp, spotDL, ffmpeg y Deno. Getteraid no está afiliado a YouTube, Google ni Spotify, ni cuenta con su respaldo."),
+    "This site counts visits and downloads without cookies, using GoatCounter.": (
+        "Ce site compte les visites et les téléchargements sans cookies, avec GoatCounter.",
+        "Este sitio cuenta las visitas y las descargas sin cookies, con GoatCounter."),
     "Contact:": ("Contact :", "Contacto:"),
 }
 
@@ -196,6 +199,7 @@ CODE = {
         '`Téléchargement ${now + 1} sur ${rows.length}` : "Tout est terminé"', '`Descargando ${now + 1} de ${rows.length}` : "Todo listo"'),
     '<span class="pick" style="grid-column:1/-1">English': (
         '<span class="pick" style="grid-column:1/-1">Français', '<span class="pick" style="grid-column:1/-1">Español'),
+    '-en" data-goatcounter-title': ('-fr" data-goatcounter-title', '-es" data-goatcounter-title'),
     '<html lang="en">': ('<html lang="fr">', '<html lang="es">'),
     'rel="canonical" href="https://getteraid.com/"': ('rel="canonical" href="https://getteraid.com/fr/"', 'rel="canonical" href="https://getteraid.com/es/"'),
     'og:url" content="https://getteraid.com/"': ('og:url" content="https://getteraid.com/fr/"', 'og:url" content="https://getteraid.com/es/"'),
