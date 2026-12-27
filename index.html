@@ -7,6 +7,10 @@
 <meta name="description" content="Getteraid is a Windows app that saves YouTube videos as MP4 and songs from Spotify links as M4A or MP3. Paste a link, pick the quality and press Start.">
 <meta name="theme-color" content="#121417">
 <link rel="canonical" href="https://getteraid.com/">
+<link rel="alternate" hreflang="en" href="https://getteraid.com/">
+<link rel="alternate" hreflang="fr" href="https://getteraid.com/fr/">
+<link rel="alternate" hreflang="es" href="https://getteraid.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://getteraid.com/">
 <meta property="og:title" content="Getteraid">
 <meta property="og:description" content="A Windows app that saves YouTube videos and songs from Spotify links to your PC.">
 <meta property="og:type" content="website">
@@ -46,6 +50,13 @@ header nav{display:flex;align-items:center;gap:4px}
 header nav a:not(.btn){padding:10px 14px;text-decoration:none;color:var(--muted);font-size:16px}
 header nav a:not(.btn):hover{color:var(--ink)}
 header .btn{min-height:44px;padding:8px 20px;font-size:16px;margin-left:8px;box-shadow:inset 0 1px #ffffff40}
+
+.lang{position:relative;border:0!important}
+.lang summary{padding:10px;font-size:16px;font-weight:600;gap:8px;align-items:center;min-height:44px}
+.lang summary::after,.lang[open] summary::after{width:7px;height:7px;margin:-4px 2px 0 0;rotate:45deg}
+.lang div{position:absolute;right:0;top:52px;min-width:150px;padding:6px;background:var(--panel);border:1px solid var(--off);border-radius:12px;box-shadow:0 16px 40px #000a}
+header .lang a:not(.btn){display:block;padding:10px 12px;border-radius:8px;color:var(--ink)}
+.lang a:hover,.lang a[aria-current]{background:var(--control)}
 
 /* Hero */
 .hero{position:relative;padding:clamp(56px,8vw,104px) 0 clamp(64px,8vw,110px);text-align:center;isolation:isolate}
@@ -144,17 +155,16 @@ section{padding:clamp(64px,8vw,112px) 0}
 .dl dl div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .dl dl div:last-child{border:0}
 dt{color:var(--muted)}
-#soon{margin-top:14px;min-height:1.6em;color:var(--tint);font-size:16px}
 
 /* Questions */
 .faq{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,5vw,72px);padding-top:0}
-details{border-top:1px solid var(--line)}
-details:last-child{border-bottom:1px solid var(--line)}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:19px 0;font-weight:600;font-size:18px;line-height:1.4}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";width:9px;height:9px;border:solid var(--tint);border-width:0 2px 2px 0;rotate:45deg;margin:6px 6px 0 0;flex:none}
-[open]>summary::after{rotate:225deg;margin-top:11px}
-details p{color:var(--muted);padding:0 40px 22px 0;max-width:40em}
+.faq [open]>summary::after{rotate:225deg;margin-top:11px}
+.faq details p{color:var(--muted);padding:0 40px 22px 0;max-width:40em}
 
 /* Donations */
 #donate{background:var(--panel);border-top:1px solid var(--line);padding:clamp(48px,6vw,80px) 0}
@@ -172,14 +182,15 @@ footer .brand{color:var(--ink)}
 .mail a{color:var(--ink);display:inline-block;padding:10px 0}
 
 @media(max-width:860px){
+ header nav>a:not(.btn){display:none}
  footer .mail{grid-column:2}
  .card,.card.wide{grid-column:span 3}
+ .card.music{grid-column:1/-1}
  .dl,.faq,.give{grid-template-columns:1fr}
  .app{grid-template-columns:1fr}.side{display:none}
 }
 @media(max-width:600px){
  body{font-size:16px}
- header nav a:not(.btn){display:none}
  .card,.card.wide{grid-column:span 6;padding:24px}
  .steps{grid-template-columns:1fr}
  .pane{padding:16px 14px;gap:14px}
@@ -205,7 +216,7 @@ footer .brand{color:var(--ink)}
 
 <header><div class="wrap">
  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Getteraid</a>
- <nav aria-label="Main"><a href="#features">Features</a><a href="#how">How it works</a><a href="#questions">Questions</a><a class="btn main" href="#download">Download</a></nav>
+ <nav aria-label="Main"><a href="#features">Features</a><a href="#how">How it works</a><a href="#questions">Questions</a><details class="lang"><summary aria-label="Language: English">EN</summary><div><a href="./" lang="en" aria-current="page">English</a><a href="fr/" lang="fr">Français</a><a href="es/" lang="es">Español</a></div></details><a class="btn main" href="#download">Download</a></nav>
 </div></header>
 
 <main id="top">
@@ -266,8 +277,8 @@ footer .brand{color:var(--ink)}
 
 <section id="download"><div class="wrap dl">
  <div><h2>Download Getteraid</h2><p class="lead">Run the setup file and open Getteraid from the Start menu. You don’t need to be an administrator.</p>
-  <a class="btn main" id="get" href="Getteraid-Setup-v1.1.0.exe"><svg aria-hidden="true"><use href="#down"/></svg>Download for Windows</a><p id="soon" role="status"></p></div>
- <dl><div><dt>Version</dt><dd>1.1.0</dd></div><div><dt>File size</dt><dd>32 MB</dd></div><div><dt>Works on</dt><dd>Windows 10 and 11, 64-bit</dd></div><div><dt>First start</dt><dd>Downloads ffmpeg and Deno once, about 140 MB, unless your PC has them</dd></div></dl>
+  <a class="btn main" id="get" href="Getteraid-Setup-v1.1.0.exe"><svg aria-hidden="true"><use href="#down"/></svg>Download for Windows</a></div>
+ <dl><div><dt>Version</dt><dd>1.1.0</dd></div><div><dt>File size</dt><dd>32 MB</dd></div><div><dt>Works on</dt><dd>Windows 10 and 11, 64-bit</dd></div><div><dt>App language</dt><dd>English</dd></div><div><dt>First start</dt><dd>Downloads ffmpeg and Deno once, about 140 MB, unless your PC has them</dd></div></dl>
 </div></section>
 
 <section id="questions" style="padding-top:0"><div class="wrap faq">
@@ -297,14 +308,10 @@ footer .brand{color:var(--ink)}
 
 <script>
 {
- // The setup file. Change this and the version in the download section for each new release
- const SETUP_URL = "Getteraid-Setup-v1.1.0.exe";
- const get = document.getElementById("get");
- if (SETUP_URL) get.href = SETUP_URL;
- else get.addEventListener("click", e => {
-  e.preventDefault();
-  document.getElementById("soon").textContent = "The download isn’t online yet.";
- });
+ // Close the language menu with Escape or a click elsewhere
+ const lang = document.querySelector(".lang");
+ addEventListener("click", e => { if (!lang.contains(e.target)) lang.open = false; });
+ addEventListener("keydown", e => { if (e.key === "Escape") lang.open = false; });
 
  // Copy buttons for the donation addresses
  for (const button of document.querySelectorAll("[data-copy]")) button.addEventListener("click", async () => {

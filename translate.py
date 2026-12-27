@@ -1,0 +1,207 @@
+"""Makes fr/index.html and es/index.html from index.html (English).
+
+Run it after every change to index.html:  python translate.py
+It stops and names any text that has no translation yet. The picture of the app
+window stays in English, because the app itself is in English.
+"""
+import re
+from pathlib import Path
+
+HERE = Path(__file__).parent
+
+# English: (French, Spanish)
+TEXT = {
+    "Features": ("Fonctions", "Funciones"),
+    "How it works": ("Comment ça marche", "Cómo funciona"),
+    "Questions": ("Questions", "Preguntas"),
+    "Download": ("Télécharger", "Descargar"),
+    "Save YouTube videos and Spotify songs": ("Enregistrez des vidéos YouTube et des chansons Spotify", "Guarda vídeos de YouTube y canciones de Spotify"),
+    "to your PC": ("sur votre PC", "en tu PC"),
+    "Paste a link, pick the quality and press Start. Getteraid works through your queue and leaves the finished files in the folder you choose.": (
+        "Collez un lien, choisissez la qualité et lancez le téléchargement. Getteraid traite votre file d’attente et range les fichiers dans le dossier de votre choix.",
+        "Pega un enlace, elige la calidad e inicia la descarga. Getteraid procesa tu cola y deja los archivos en la carpeta que elijas."),
+    "Download for Windows": ("Télécharger pour Windows", "Descargar para Windows"),
+    "See the features": ("Voir les fonctions", "Ver las funciones"),
+    "Windows 10 and 11, 64-bit": ("Windows 10 et 11, 64 bits", "Windows 10 y 11, 64 bits"),
+    "The videos and album shown are made up. Getteraid does not host or supply any content. Only save videos and music that are yours or that you have permission to download.": (
+        "Les vidéos et l’album affichés sont fictifs. Getteraid n’héberge et ne fournit aucun contenu. N’enregistrez que des vidéos et de la musique qui vous appartiennent ou que vous avez l’autorisation de télécharger.",
+        "Los vídeos y el álbum que se muestran son ficticios. Getteraid no aloja ni ofrece contenido. Guarda solo vídeos y música que sean tuyos o que tengas permiso para descargar."),
+    "Everything is on one screen": ("Tout est sur un seul écran", "Todo en una sola pantalla"),
+    "The usual choices sit above the queue. The rest waits under More options.": (
+        "Les réglages courants sont au-dessus de la file d’attente. Les autres sont sous « More options ».",
+        "Los ajustes habituales están encima de la cola. Los demás, en «More options»."),
+    "The marked part is cut from the saved file": ("La partie hachurée est retirée du fichier", "La parte rayada se quita del archivo"),
+    "From 360p up to 4K": ("De 360p à la 4K", "Desde 360p hasta 4K"),
+    "Set the highest resolution you want, or take the best one the video has.": (
+        "Fixez la résolution maximale, ou prenez la meilleure disponible pour la vidéo.",
+        "Fija la resolución máxima que quieras o usa la mejor que tenga el vídeo."),
+    "Skip sponsors": ("Sans les parties sponsorisées", "Sin patrocinios"),
+    "Cuts out sponsor segments that viewers have reported to SponsorBlock.": (
+        "Retire les passages sponsorisés que les spectateurs ont signalés à SponsorBlock.",
+        "Quita los segmentos patrocinados que los espectadores han señalado en SponsorBlock."),
+    "Songs, albums and playlists from Spotify links": ("Chansons, albums et playlists depuis un lien Spotify", "Canciones, álbumes y listas con enlaces de Spotify"),
+    "Getteraid reads the track list from Spotify, finds each song on YouTube Music and saves that audio with its title and cover.": (
+        "Getteraid lit la liste des titres sur Spotify, trouve chaque chanson sur YouTube Music et enregistre cet audio avec son titre et sa pochette.",
+        "Getteraid lee la lista de canciones en Spotify, busca cada una en YouTube Music y guarda ese audio con su título y su portada."),
+    "A queue that remembers": ("Une file d’attente qui se souvient", "Una cola que se conserva"),
+    "Add as many links as you like. Close the app and the list is there next time.": (
+        "Ajoutez autant de liens que vous voulez. Fermez l’application, la liste sera là la prochaine fois.",
+        "Añade todos los enlaces que quieras. Cierra la aplicación y la lista seguirá ahí la próxima vez."),
+    "Subtitles inside the video": ("Sous-titres dans la vidéo", "Subtítulos dentro del vídeo"),
+    "English, every language or your own list, built into the MP4.": (
+        "Anglais, toutes les langues ou votre propre liste, intégrés au MP4.",
+        "Inglés, todos los idiomas o tu propia lista, incluidos en el MP4."),
+    "Whole playlists": ("Playlists entières", "Listas completas"),
+    "Turn on one switch and a playlist link saves every video in it.": (
+        "Activez une option, et un lien de playlist enregistre toutes ses vidéos.",
+        "Activa una opción y el enlace de una lista guardará todos sus vídeos."),
+    "Details before you start": ("Les détails avant de commencer", "Los detalles antes de empezar"),
+    "Each video shows its picture, length and estimated size in the queue.": (
+        "Chaque vidéo affiche son image, sa durée et sa taille estimée dans la file d’attente.",
+        "Cada vídeo muestra su imagen, duración y tamaño estimado en la cola."),
+    "Tidy files": ("Des fichiers bien rangés", "Archivos ordenados"),
+    "The title, details and thumbnail are saved in the file, in the folder you pick.": (
+        "Le titre, les informations et la miniature sont enregistrés dans le fichier, dans le dossier choisi.",
+        "El título, los datos y la miniatura se guardan en el archivo, en la carpeta que elijas."),
+    "Update with a button": ("Mise à jour en un clic", "Actualiza con un botón"),
+    "YouTube changes often. Press Check to get the newest yt-dlp or spotDL, the downloaders inside.": (
+        "YouTube change souvent. Cliquez sur « Check » pour obtenir la dernière version de yt-dlp ou de spotDL, les outils de téléchargement intégrés.",
+        "YouTube cambia a menudo. Pulsa «Check» para obtener la última versión de yt-dlp o spotDL, las herramientas de descarga incluidas."),
+    "Three steps to a saved file": ("Trois étapes, et c’est enregistré", "Tres pasos y archivo guardado"),
+    "Paste a link": ("Collez un lien", "Pega un enlace"),
+    "Copy it from YouTube or Spotify and press Add. You can type a search instead.": (
+        "Copiez-le depuis YouTube ou Spotify et cliquez sur « Add ». Vous pouvez aussi taper une recherche.",
+        "Cópialo de YouTube o Spotify y pulsa «Add». También puedes escribir una búsqueda."),
+    "Choose how to save it": ("Choisissez les réglages", "Elige cómo guardarlo"),
+    "Pick the resolution or song format, and the folder. Your choices stay set for next time.": (
+        "Choisissez la résolution ou le format audio, et le dossier. Vos choix sont conservés pour la prochaine fois.",
+        "Elige la resolución o el formato de audio, y la carpeta. Tus ajustes se conservan para la próxima vez."),
+    "Press Start downloads": ("Cliquez sur « Start downloads »", "Pulsa «Start downloads»"),
+    "Watch the speed and time left, then open the folder from the app.": (
+        "Suivez la vitesse et le temps restant, puis ouvrez le dossier depuis l’application.",
+        "Mira la velocidad y el tiempo restante, y abre la carpeta desde la aplicación."),
+    "Download Getteraid": ("Télécharger Getteraid", "Descargar Getteraid"),
+    "Run the setup file and open Getteraid from the Start menu. You don’t need to be an administrator.": (
+        "Lancez le fichier d’installation, puis ouvrez Getteraid depuis le menu Démarrer. Pas besoin d’être administrateur.",
+        "Ejecuta el instalador y abre Getteraid desde el menú Inicio. No necesitas ser administrador."),
+    "Version": ("Version", "Versión"),
+    "File size": ("Taille", "Tamaño"),
+    "32 MB": ("32 Mo", "32 MB"),
+    "Works on": ("Compatible", "Compatible"),
+    "App language": ("Langue", "Idioma"),
+    "English": ("L’application est en anglais", "La aplicación está en inglés"),
+    "First start": ("Au premier lancement", "Primer inicio"),
+    "Downloads ffmpeg and Deno once, about 140 MB, unless your PC has them": (
+        "Télécharge une seule fois ffmpeg et Deno, environ 140 Mo, sauf si votre PC les a déjà",
+        "Descarga ffmpeg y Deno una sola vez, unos 140 MB, salvo que tu PC ya los tenga"),
+    "Windows says it protected my PC. What do I do?": (
+        "Windows dit avoir protégé mon ordinateur. Que faire ?", "Windows dice que protegió mi PC. ¿Qué hago?"),
+    "Windows shows this for apps that aren’t signed with a paid certificate, and Getteraid isn’t. If you downloaded it from getteraid.com, choose More info, then Run anyway.": (
+        "Windows affiche ce message pour les applications qui ne sont pas signées avec un certificat payant, et Getteraid ne l’est pas. Si vous l’avez téléchargé sur getteraid.com, choisissez « Informations complémentaires », puis « Exécuter quand même ».",
+        "Windows muestra este aviso con las aplicaciones que no están firmadas con un certificado de pago, y Getteraid no lo está. Si lo descargaste de getteraid.com, elige «Más información» y luego «Ejecutar de todas formas»."),
+    "Does the music come from Spotify?": ("La musique vient-elle de Spotify ?", "¿La música viene de Spotify?"),
+    "No. The song list comes from Spotify and the audio comes from YouTube Music or YouTube, at about 128 kbps. With a cookies.txt file from a YouTube Music Premium account it goes up to 256 kbps. Now and then the match can be a different version of a song.": (
+        "Non. La liste des titres vient de Spotify et l’audio vient de YouTube Music ou de YouTube, à environ 128 kbit/s. Avec un fichier cookies.txt d’un compte YouTube Music Premium, il monte jusqu’à 256 kbit/s. Il arrive que la chanson trouvée soit une autre version.",
+        "No. La lista de canciones viene de Spotify y el audio viene de YouTube Music o YouTube, a unos 128 kbps. Con un archivo cookies.txt de una cuenta de YouTube Music Premium llega hasta 256 kbps. A veces la canción encontrada puede ser otra versión."),
+    "Which videos and songs may I download?": ("Quelles vidéos et chansons puis-je télécharger ?", "¿Qué vídeos y canciones puedo descargar?"),
+    "Your own, and those you have permission to save. YouTube’s and Spotify’s terms limit downloading, and copyright rules differ by country, so check what applies to you.": (
+        "Les vôtres, et celles que vous avez l’autorisation d’enregistrer. Les conditions de YouTube et de Spotify limitent le téléchargement, et le droit d’auteur varie selon les pays. Vérifiez ce qui s’applique à vous.",
+        "Los tuyos y los que tengas permiso para guardar. Las condiciones de YouTube y Spotify limitan las descargas, y los derechos de autor varían según el país. Comprueba qué se aplica en tu caso."),
+    "A download stopped working. How do I fix it?": ("Un téléchargement ne marche plus. Que faire ?", "Una descarga dejó de funcionar. ¿Cómo lo arreglo?"),
+    "Press Check next to yt-dlp, or spotDL for Spotify links, and install the update, then start the download again. The Log page shows what went wrong if it still fails. You can send that text to": (
+        "Cliquez sur « Check » à côté de yt-dlp, ou de spotDL pour les liens Spotify, installez la mise à jour, puis relancez le téléchargement. S’il échoue encore, la page « Log » indique le problème. Vous pouvez envoyer ce texte à",
+        "Pulsa «Check» junto a yt-dlp, o junto a spotDL si el enlace es de Spotify, instala la actualización y vuelve a iniciar la descarga. Si sigue fallando, la página «Log» muestra el problema. Puedes enviar ese texto a"),
+    "How do I get a newer version?": ("Comment obtenir une version plus récente ?", "¿Cómo consigo una versión más reciente?"),
+    "Press About in the app, then Check for updates. Version 1.0.0 doesn’t have that button, so download the setup file again to replace it.": (
+        "Dans l’application, cliquez sur « About », puis sur « Check for updates ». La version 1.0.0 n’a pas ce bouton : téléchargez de nouveau le fichier d’installation pour la remplacer.",
+        "En la aplicación, pulsa «About» y luego «Check for updates». La versión 1.0.0 no tiene ese botón, así que descarga de nuevo el instalador para reemplazarla."),
+    "How do I remove Getteraid?": ("Comment désinstaller Getteraid ?", "¿Cómo desinstalo Getteraid?"),
+    "Uninstall it from Windows Settings, under Apps. Your downloads stay where they are.": (
+        "Désinstallez-le depuis les Paramètres de Windows, dans Applications. Vos téléchargements restent à leur place.",
+        "Desinstálalo desde la Configuración de Windows, en Aplicaciones. Tus descargas se quedan donde están."),
+    "Support Getteraid": ("Soutenir Getteraid", "Apoya Getteraid"),
+    "If the app is useful to you, you can leave a tip on Ko-fi, or send Bitcoin or Ethereum.": (
+        "Si l’application vous est utile, vous pouvez laisser un pourboire sur Ko-fi ou envoyer des bitcoins ou de l’ether.",
+        "Si la aplicación te resulta útil, puedes dejar una propina en Ko-fi o enviar bitcoin o ether."),
+    "Tip on Ko-fi": ("Laisser un pourboire sur Ko-fi", "Dejar una propina en Ko-fi"),
+    "Copy": ("Copier", "Copiar"),
+    "Bitcoin and Ethereum payments can’t be reversed. Check the address before you send.": (
+        "Les paiements en Bitcoin et en Ethereum sont irréversibles. Vérifiez l’adresse avant d’envoyer.",
+        "Los pagos con Bitcoin y Ethereum no se pueden revertir. Comprueba la dirección antes de enviar."),
+    "Built with yt-dlp, spotDL, ffmpeg and Deno. Getteraid is not affiliated with or endorsed by YouTube, Google or Spotify.": (
+        "Créé avec yt-dlp, spotDL, ffmpeg et Deno. Getteraid n’est ni affilié à YouTube, Google ou Spotify, ni approuvé par eux.",
+        "Creado con yt-dlp, spotDL, ffmpeg y Deno. Getteraid no está afiliado a YouTube, Google ni Spotify, ni cuenta con su respaldo."),
+    "Contact:": ("Contact :", "Contacto:"),
+}
+
+# Text that is the same in every language
+SAME = re.compile(r"[\d.p]+|Getteraid|M4A|MP3|Opus|FLAC|OGG|Bitcoin|Ethereum|bc1\w+|0x\w+|support@getteraid\.com|\.|EN|FR|ES|English|Français|Español")
+
+# Parts of the code: descriptions, labels for screen readers and the words on the Copy buttons
+CODE = {
+    "Getteraid is a Windows app that saves YouTube videos as MP4 and songs from Spotify links as M4A or MP3. Paste a link, pick the quality and press Start.": (
+        "Getteraid est une application Windows qui enregistre les vidéos YouTube en MP4 et les chansons de liens Spotify en M4A ou MP3. Collez un lien, choisissez la qualité et lancez le téléchargement.",
+        "Getteraid es una aplicación de Windows que guarda vídeos de YouTube en MP4 y canciones de enlaces de Spotify en M4A o MP3. Pega un enlace, elige la calidad e inicia la descarga."),
+    "A Windows app that saves YouTube videos and songs from Spotify links to your PC.": (
+        "Une application Windows qui enregistre sur votre PC les vidéos YouTube et les chansons de liens Spotify.",
+        "Una aplicación de Windows que guarda en tu PC vídeos de YouTube y canciones de enlaces de Spotify."),
+    'aria-label="Main"': ('aria-label="Menu principal"', 'aria-label="Menú principal"'),
+    'aria-label="The Getteraid window with two videos and an album in its queue. One is downloading."': (
+        'aria-label="La fenêtre de Getteraid avec deux vidéos et un album dans la file d’attente. Un téléchargement est en cours."',
+        'aria-label="La ventana de Getteraid con dos vídeos y un álbum en la cola. Uno se está descargando."'),
+    'aria-label="Song formats"': ('aria-label="Formats audio"', 'aria-label="Formatos de audio"'),
+    'aria-label="Copy the Bitcoin address"': ('aria-label="Copier l’adresse Bitcoin"', 'aria-label="Copiar la dirección de Bitcoin"'),
+    'aria-label="Copy the Ethereum address"': ('aria-label="Copier l’adresse Ethereum"', 'aria-label="Copiar la dirección de Ethereum"'),
+    'textContent = "Copied"': ('textContent = "Copié"', 'textContent = "Copiado"'),
+    'textContent = "Selected"': ('textContent = "Sélectionné"', 'textContent = "Seleccionado"'),
+    'textContent = "Copy"': ('textContent = "Copier"', 'textContent = "Copiar"'),
+    '<html lang="en">': ('<html lang="fr">', '<html lang="es">'),
+    'rel="canonical" href="https://getteraid.com/"': ('rel="canonical" href="https://getteraid.com/fr/"', 'rel="canonical" href="https://getteraid.com/es/"'),
+    'og:url" content="https://getteraid.com/"': ('og:url" content="https://getteraid.com/fr/"', 'og:url" content="https://getteraid.com/es/"'),
+    '<summary aria-label="Language: English">EN<': ('<summary aria-label="Langue : français">FR<', '<summary aria-label="Idioma: español">ES<'),
+    'href="./" lang="en" aria-current="page"': ('href="../" lang="en"', 'href="../" lang="en"'),
+    'href="fr/" lang="fr"': ('href="./" lang="fr" aria-current="page"', 'href="../fr/" lang="fr"'),
+    'href="es/" lang="es"': ('href="../es/" lang="es"', 'href="./" lang="es" aria-current="page"'),
+    'url(inter.woff2)': ('url(../inter.woff2)',) * 2,
+    'href="favicon.ico"': ('href="../favicon.ico"',) * 2,
+    'href="Getteraid-Setup': ('href="../Getteraid-Setup',) * 2,
+}
+
+
+def translate(page, number):
+    missing, used = [], set()
+
+    def text(match):
+        words = match[1].strip()
+        if words in TEXT and not match[0].startswith(">English</a"):
+            used.add(words)
+            return match[0].replace(words, TEXT[words][number])
+        if words and not SAME.fullmatch(words):
+            missing.append(words)
+        return match[0]
+
+    for english, others in CODE.items():
+        if page.count(english) != 1:
+            raise SystemExit(f"Expected once in index.html, found {page.count(english)} times: {english}")
+        page = page.replace(english, others[number])
+    start, script = page.index("<header>"), page.rindex("<script>")
+    window, after = page.index('<div class="bar">'), page.index('<p class="small note">')
+    pieces = [re.sub(r">([^<>]+)<(?:/a)?", text, part) for part in (page[start:window], page[after:script])]
+    # The language menu names each language in itself
+    page = page[:start] + pieces[0] + page[window:after] + pieces[1] + page[script:]
+    missing += [f"no longer on the page: {words}" for words in TEXT.keys() - used]
+    if missing:
+        raise SystemExit("Fix these in translate.py:\n  " + "\n  ".join(missing))
+    return page
+
+
+source = (HERE / "index.html").read_text(encoding="utf-8")
+for number, language in enumerate(("fr", "es")):
+    folder = HERE / language
+    folder.mkdir(exist_ok=True)
+    made = translate(source, number)
+    # French puts a space that doesn't break before these marks
+    if language == "fr":
+        made = re.sub(r"(?<=[\w»]) (?=[?!:;»](?:[\s<\"]|\.|,))", "\u00a0", made[: made.rindex("<script>")]).replace("« ", "«\u00a0") + made[made.rindex("<script>"):]
+    (folder / "index.html").write_text(made, encoding="utf-8", newline="\n")
+    print(f"{language}/index.html is ready")
