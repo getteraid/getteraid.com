@@ -277,7 +277,7 @@ footer .brand{color:var(--ink)}
 
 <section id="download"><div class="wrap dl">
  <div><h2>Descargar Getteraid</h2><p class="lead">Ejecuta el instalador y abre Getteraid desde el menú Inicio. No necesitas ser administrador.</p>
-  <a class="btn main" id="get" href="../Getteraid-Setup-v1.2.0.exe" data-goatcounter-click="download-v1.2.0-es" data-goatcounter-title="Download v1.2.0"><svg aria-hidden="true"><use href="#down"/></svg>Descargar para Windows</a></div>
+  <a class="btn main" id="get" href="../Getteraid-Setup-v1.2.0.exe"><svg aria-hidden="true"><use href="#down"/></svg>Descargar para Windows</a></div>
  <dl><div><dt>Versión</dt><dd>1.2.0</dd></div><div><dt>Tamaño</dt><dd>32 MB</dd></div><div><dt>Compatible</dt><dd>Windows 10 y 11, 64 bits</dd></div><div><dt>Idiomas</dt><dd>Español, inglés y francés. La instalación está en inglés</dd></div><div><dt>Primer inicio</dt><dd>Descarga ffmpeg y Deno una sola vez, unos 140 MB, salvo que tu PC ya los tenga</dd></div></dl>
 </div></section>
 
@@ -304,7 +304,7 @@ footer .brand{color:var(--ink)}
 </div></section>
 </main>
 
-<footer><div class="wrap"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Getteraid</a><p>Creado con yt-dlp, spotDL, ffmpeg y Deno. Getteraid no está afiliado a YouTube, Google ni Spotify, ni cuenta con su respaldo.<br>Este sitio cuenta las visitas y las descargas sin cookies, con GoatCounter.</p><p class="mail">Contacto: <a href="mailto:support@getteraid.com">support@getteraid.com</a></p></div></footer>
+<footer><div class="wrap"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Getteraid</a><p>Creado con yt-dlp, spotDL, ffmpeg y Deno. Getteraid no está afiliado a YouTube, Google ni Spotify, ni cuenta con su respaldo.<br>Este sitio cuenta las visitas y las descargas sin cookies. GoatCounter cuenta las visitas.</p><p class="mail">Contacto: <a href="mailto:support@getteraid.com">support@getteraid.com</a></p></div></footer>
 
 <script>
 {
@@ -312,6 +312,15 @@ footer .brand{color:var(--ink)}
  const lang = document.querySelector(".lang");
  addEventListener("click", e => { if (!lang.contains(e.target)) lang.open = false; });
  addEventListener("keydown", e => { if (e.key === "Escape") lang.open = false; });
+
+ // Count downloads, with only the version and the page's language. A double-click is one download.
+ let counted = -Infinity;
+ const get = document.getElementById("get");
+ get.addEventListener("click", e => {
+  if (e.timeStamp - counted < 3000) return;
+  counted = e.timeStamp;
+  navigator.sendBeacon("https://getteraid-downloads.d-e29.workers.dev", get.href.match(/v([\d.]+)\.exe/)[1] + "-" + document.documentElement.lang);
+ });
 
  // Copy buttons for the donation addresses
  for (const button of document.querySelectorAll("[data-copy]")) button.addEventListener("click", async () => {
