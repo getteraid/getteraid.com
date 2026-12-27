@@ -194,10 +194,10 @@ footer .brand{color:var(--ink)}
  .card,.card.wide{grid-column:span 6;padding:24px}
  .steps{grid-template-columns:1fr}
  .pane{padding:16px 14px;gap:14px}
- .three{grid-template-columns:1fr 1fr}.three>div:last-child{display:none}
+ .three{grid-template-columns:1.8fr 1fr}.three>div:last-child{display:none}
  .it{grid-template-columns:72px 1fr}.it>svg{width:72px;height:41px;grid-row:1/3}
  .it i{grid-area:auto;grid-column:2/3}.it u{grid-column:1/-1}.it:not(.run) u{display:none}
- .foot span,.foot .clear{display:none}.foot .go{flex:1}
+ .foot span,.foot .clear.b{display:none}.foot .go{flex:1;white-space:normal}.foot .b{padding-inline:12px}.foot{align-items:stretch}.foot .b{display:grid;place-items:center}
  .acts .btn{width:100%}
  footer .wrap{grid-template-columns:1fr}footer .mail{grid-column:1}
 }
@@ -232,27 +232,27 @@ footer .brand{color:var(--ink)}
    <div class="brand"><svg><use href="#logo"/></svg>Getteraid</div>
    <div class="nav on"><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="4" fill="#ff453a"/><path d="m7 5 6 4-6 4z" fill="#fff"/></svg>YouTube</div>
    <div class="nav"><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="4" fill="#30b955"/><path d="M7 12.500V5.800l5.700-1.200v6.700" fill="none" stroke="#fff" stroke-width="1.400"/><circle cx="5.700" cy="12.500" r="1.800" fill="#fff"/><circle cx="11.400" cy="11.300" r="1.800" fill="#fff"/></svg>Spotify</div>
-   <div class="nav"><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="4" fill="#8e8e93"/><path d="M4.600 5.600h8.800M4.600 9h8.800M4.600 12.400h5.800" stroke="#fff" stroke-width="1.500"/></svg>Log</div>
-   <div class="upd"><b>Updates</b>yt-dlp<span class="b" style="padding-block:4px">Check</span>spotDL<span class="b" style="padding-block:4px">Check</span><span class="b" style="grid-column:1/-1">About</span></div>
+   <div class="nav"><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="4" fill="#8e8e93"/><path d="M4.600 5.600h8.800M4.600 9h8.800M4.600 12.400h5.800" stroke="#fff" stroke-width="1.500"/></svg>Journal</div>
+   <div class="upd"><b>Mises à jour</b>yt-dlp<span class="b" style="padding-block:4px">Vérifier</span>spotDL<span class="b" style="padding-block:4px">Vérifier</span><span class="pick" style="grid-column:1/-1">Français</span><span class="b" style="grid-column:1/-1">À propos</span></div>
   </div>
   <div class="pane">
-   <div class="r tall"><div class="in">Paste a YouTube or Spotify link, or type a search</div><div class="b">Add</div></div>
-   <div class="three"><div><span class="lab">Max resolution</span><div class="pick">Best available</div></div><div><span class="lab">Format</span><div class="pick">MP4</div></div><div><span class="lab">Subtitles</span><div class="pick">English</div></div></div>
-   <div><span class="lab">Save to</span><div class="r"><div class="in">C:\Getteraid\Download\YouTube</div><div class="b">Browse</div><div class="b">Open</div></div></div>
-   <div class="sw"><span class="on">Thumbnail and info</span><span>Skip sponsors</span><span>Whole playlist</span></div>
+   <div class="r tall"><div class="in">Collez un lien YouTube ou Spotify, ou tapez une recherche</div><div class="b">Ajouter</div></div>
+   <div class="three"><div><span class="lab">Résolution maximale</span><div class="pick">La meilleure disponible</div></div><div><span class="lab">Format</span><div class="pick">MP4</div></div><div><span class="lab">Sous-titres</span><div class="pick">Anglais</div></div></div>
+   <div><span class="lab">Enregistrer dans</span><div class="r"><div class="in">C:\Getteraid\Download\YouTube</div><div class="b">Parcourir</div><div class="b">Ouvrir</div></div></div>
+   <div class="sw"><span class="on">Miniature et informations</span><span>Sans les sponsors</span><span>Playlist entière</span></div>
    <div class="q" id="queue">
-    <div class="it done"><svg viewBox="0 0 96 54"><rect width="96" height="54" fill="url(#d2)"/><circle cx="30" cy="28" r="7" fill="#ffcf70"/><path d="M0 34q26-9 48-2t48-3v25H0z" fill="#a23a6d"/><path d="M0 43q30-8 54 0t42-1v12H0z" fill="#351139"/></svg><b>Sunset drive along the coast</b><small>12:34 · about 326 MB · Open Roads</small><i>Done</i><u></u></div>
-    <div class="it run" style="--p:64%"><svg viewBox="0 0 96 54"><rect width="96" height="54" fill="url(#d1)"/><circle cx="68" cy="21" r="7" fill="#ffe3b0"/><path d="M0 35q20 6 38-3t58 4v18H0z" fill="#4d7698"/><path d="M0 44q30-10 58 0t38-1v11H0z" fill="#182c40"/></svg><b>Building a cabin in the mountains</b><small>18:44 · about 510 MB · Workshop Weekly</small><i>64%</i><u></u></div>
-    <div class="it song"><svg viewBox="0 0 96 54"><rect width="96" height="54" fill="url(#d3)"/><circle cx="70" cy="14" r="7" fill="#e6eaff"/><path d="M0 36q24 4 44-3t52 5v16H0z" fill="#232b6e"/><path d="M0 46q34-9 60-1t36-1v10H0z" fill="#0a0d2c"/></svg><b>Night Drive</b><small>10 songs · 40:50 · The Example Band</small><i>Waiting</i><u></u></div>
+    <div class="it done"><svg viewBox="0 0 96 54"><rect width="96" height="54" fill="url(#d2)"/><circle cx="30" cy="28" r="7" fill="#ffcf70"/><path d="M0 34q26-9 48-2t48-3v25H0z" fill="#a23a6d"/><path d="M0 43q30-8 54 0t42-1v12H0z" fill="#351139"/></svg><b>Coucher de soleil sur la côte</b><small>12:34 · environ 326 Mo · Routes ouvertes</small><i>Terminé</i><u></u></div>
+    <div class="it run" style="--p:64%"><svg viewBox="0 0 96 54"><rect width="96" height="54" fill="url(#d1)"/><circle cx="68" cy="21" r="7" fill="#ffe3b0"/><path d="M0 35q20 6 38-3t58 4v18H0z" fill="#4d7698"/><path d="M0 44q30-10 58 0t38-1v11H0z" fill="#182c40"/></svg><b>Construire un chalet en montagne</b><small>18:44 · environ 510 Mo · L’Atelier</small><i>64 %</i><u></u></div>
+    <div class="it song"><svg viewBox="0 0 96 54"><rect width="96" height="54" fill="url(#d3)"/><circle cx="70" cy="14" r="7" fill="#e6eaff"/><path d="M0 36q24 4 44-3t52 5v16H0z" fill="#232b6e"/><path d="M0 46q34-9 60-1t36-1v10H0z" fill="#0a0d2c"/></svg><b>Route de nuit</b><small>10 chansons · 40:50 · Le Groupe Exemple</small><i>En attente</i><u></u></div>
    </div>
-   <div class="foot"><div class="b clear">Clear queue</div><span id="count">Downloading 2 of 3</span><div class="b">Stop</div><div class="b go">Start downloads</div></div>
+   <div class="foot"><div class="b clear">Vider la file</div><span id="count">Téléchargement 2 sur 3</span><div class="b">Arrêter</div><div class="b go">Lancer les téléchargements</div></div>
   </div>
  </div>
  <p class="small note">Les vidéos et l’album affichés sont fictifs. Getteraid n’héberge et ne fournit aucun contenu. N’enregistrez que des vidéos et de la musique qui vous appartiennent ou que vous avez l’autorisation de télécharger.</p>
 </div></div>
 
 <section id="features"><div class="wrap">
- <div class="head"><h2>Tout est sur un seul écran</h2><p class="lead">Les réglages courants sont au-dessus de la file d’attente. Les autres sont sous « More options ».</p></div>
+ <div class="head"><h2>Tout est sur un seul écran</h2><p class="lead">Les réglages courants sont au-dessus de la file d’attente. Les autres sont sous « Plus d’options ».</p></div>
  <div class="feats">
   <div class="card wide"><div class="demo res" aria-hidden="true"><div style="--w:72%;--o:1"><span>2160p</span></div><div style="--w:48%;--o:.8"><span>1440p</span></div><div style="--w:36%;--o:.6"><span>1080p</span></div><div style="--w:24%;--o:.45"><span>720p</span></div></div><h3>De 360p à la 4K</h3><p>Fixez la résolution maximale, ou prenez la meilleure disponible pour la vidéo.</p></div>
   <div class="card wide"><div class="demo cut" aria-hidden="true"><div><b style="flex:3"></b><s style="flex:1.300"></s><b style="flex:5"></b></div><p>La partie hachurée est retirée du fichier</p></div><h3>Sans les parties sponsorisées</h3><p>Retire les passages sponsorisés que les spectateurs ont signalés à SponsorBlock.</p></div>
@@ -262,23 +262,23 @@ footer .brand{color:var(--ink)}
   <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2.500"/><path d="M6 4.500h12M10.500 11.500v5l4-2.500z" stroke-linecap="round"/></svg><h3>Playlists entières</h3><p>Activez une option, et un lien de playlist enregistre toutes ses vidéos.</p></div>
   <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Les détails avant de commencer</h3><p>Chaque vidéo affiche son image, sa durée et sa taille estimée dans la file d’attente.</p></div>
   <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><h3>Des fichiers bien rangés</h3><p>Le titre, les informations et la miniature sont enregistrés dans le fichier, dans le dossier choisi.</p></div>
-  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-3.500L4 9m0-5v5h5M4 13a8 8 0 0 0 14.500 3.500L20 15m0 5v-5h-5"/></svg><h3>Mise à jour en un clic</h3><p>YouTube change souvent. Cliquez sur « Check » pour obtenir la dernière version de yt-dlp ou de spotDL, les outils de téléchargement intégrés.</p></div>
+  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-3.500L4 9m0-5v5h5M4 13a8 8 0 0 0 14.500 3.500L20 15m0 5v-5h-5"/></svg><h3>Mise à jour en un clic</h3><p>YouTube change souvent. Cliquez sur « Vérifier » pour obtenir la dernière version de yt-dlp ou de spotDL, les outils de téléchargement intégrés.</p></div>
  </div>
 </div></section>
 
 <section class="band" id="how"><div class="wrap">
  <div class="head"><h2>Trois étapes, et c’est enregistré</h2></div>
  <ol class="steps">
-  <li><h3>Collez un lien</h3><p>Copiez-le depuis YouTube ou Spotify et cliquez sur « Add ». Vous pouvez aussi taper une recherche.</p></li>
+  <li><h3>Collez un lien</h3><p>Copiez-le depuis YouTube ou Spotify et cliquez sur « Ajouter ». Vous pouvez aussi taper une recherche.</p></li>
   <li><h3>Choisissez les réglages</h3><p>Choisissez la résolution ou le format audio, et le dossier. Vos choix sont conservés pour la prochaine fois.</p></li>
-  <li><h3>Cliquez sur « Start downloads »</h3><p>Suivez la vitesse et le temps restant, puis ouvrez le dossier depuis l’application.</p></li>
+  <li><h3>Cliquez sur « Lancer les téléchargements »</h3><p>Suivez la vitesse et le temps restant, puis ouvrez le dossier depuis l’application.</p></li>
  </ol>
 </div></section>
 
 <section id="download"><div class="wrap dl">
  <div><h2>Télécharger Getteraid</h2><p class="lead">Lancez le fichier d’installation, puis ouvrez Getteraid depuis le menu Démarrer. Pas besoin d’être administrateur.</p>
-  <a class="btn main" id="get" href="../Getteraid-Setup-v1.1.1.exe"><svg aria-hidden="true"><use href="#down"/></svg>Télécharger pour Windows</a></div>
- <dl><div><dt>Version</dt><dd>1.1.1</dd></div><div><dt>Taille</dt><dd>32 Mo</dd></div><div><dt>Compatible</dt><dd>Windows 10 et 11, 64 bits</dd></div><div><dt>Langue</dt><dd>L’application est en anglais</dd></div><div><dt>Au premier lancement</dt><dd>Télécharge une seule fois ffmpeg et Deno, environ 140 Mo, sauf si votre PC les a déjà</dd></div></dl>
+  <a class="btn main" id="get" href="../Getteraid-Setup-v1.2.0.exe"><svg aria-hidden="true"><use href="#down"/></svg>Télécharger pour Windows</a></div>
+ <dl><div><dt>Version</dt><dd>1.2.0</dd></div><div><dt>Taille</dt><dd>32 Mo</dd></div><div><dt>Compatible</dt><dd>Windows 10 et 11, 64 bits</dd></div><div><dt>Langues</dt><dd>Français, anglais et espagnol. L’installation est en anglais</dd></div><div><dt>Au premier lancement</dt><dd>Télécharge une seule fois ffmpeg et Deno, environ 140 Mo, sauf si votre PC les a déjà</dd></div></dl>
 </div></section>
 
 <section id="questions" style="padding-top:0"><div class="wrap faq">
@@ -287,8 +287,8 @@ footer .brand{color:var(--ink)}
   <details open><summary>Windows dit avoir protégé mon ordinateur. Que faire ?</summary><p>Windows affiche ce message pour les applications qui ne sont pas signées avec un certificat payant, et Getteraid ne l’est pas. Si vous l’avez téléchargé sur getteraid.com, choisissez « Informations complémentaires », puis « Exécuter quand même ».</p></details>
   <details><summary>La musique vient-elle de Spotify ?</summary><p>Non. La liste des titres vient de Spotify et l’audio vient de YouTube Music ou de YouTube, à environ 128 kbit/s. Avec un fichier cookies.txt d’un compte YouTube Music Premium, il monte jusqu’à 256 kbit/s. Il arrive que la chanson trouvée soit une autre version.</p></details>
   <details><summary>Quelles vidéos et chansons puis-je télécharger ?</summary><p>Les vôtres, et celles que vous avez l’autorisation d’enregistrer. Les conditions de YouTube et de Spotify limitent le téléchargement, et le droit d’auteur varie selon les pays. Vérifiez ce qui s’applique à vous.</p></details>
-  <details><summary>Un téléchargement ne marche plus. Que faire ?</summary><p>Cliquez sur « Check » à côté de yt-dlp, ou de spotDL pour les liens Spotify, installez la mise à jour, puis relancez le téléchargement. S’il échoue encore, la page « Log » indique le problème. Vous pouvez envoyer ce texte à <a href="mailto:support@getteraid.com">support@getteraid.com</a>.</p></details>
-  <details><summary>Comment obtenir une version plus récente ?</summary><p>Dans l’application, cliquez sur « About », puis sur « Check for updates ». La version 1.0.0 n’a pas ce bouton : téléchargez de nouveau le fichier d’installation pour la remplacer.</p></details>
+  <details><summary>Un téléchargement ne marche plus. Que faire ?</summary><p>Cliquez sur « Vérifier » à côté de yt-dlp, ou de spotDL pour les liens Spotify, installez la mise à jour, puis relancez le téléchargement. S’il échoue encore, la page « Journal » indique le problème. Vous pouvez envoyer ce texte à <a href="mailto:support@getteraid.com">support@getteraid.com</a>.</p></details>
+  <details><summary>Comment obtenir une version plus récente ?</summary><p>Dans l’application, cliquez sur « À propos », puis sur « Rechercher des mises à jour ». La version 1.0.0 n’a pas ce bouton : téléchargez de nouveau le fichier d’installation pour la remplacer.</p></details>
   <details><summary>Comment désinstaller Getteraid ?</summary><p>Désinstallez-le depuis les Paramètres de Windows, dans Applications. Vos téléchargements restent à leur place.</p></details>
  </div>
 </div></section>
@@ -336,9 +336,9 @@ footer .brand{color:var(--ink)}
   rows.forEach((row, i) => {
    row.className = "it" + (i === 2 ? " song" : "") + (i < now ? " done" : i === now ? " run" : "");
    row.style.setProperty("--p", done + "%");
-   row.querySelector("i").textContent = i < now ? "Done" : i === now ? done + "%" : "Waiting";
+   row.querySelector("i").textContent = i < now ? "Terminé" : i === now ? done + " %" : "En attente";
   });
-  count.textContent = now < rows.length ? `Downloading ${now + 1} of ${rows.length}` : "All done";
+  count.textContent = now < rows.length ? `Téléchargement ${now + 1} sur ${rows.length}` : "Tout est terminé";
  };
  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
   if (document.hidden) return;

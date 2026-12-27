@@ -1,8 +1,8 @@
 """Makes fr/index.html and es/index.html from index.html (English).
 
 Run it after every change to index.html:  python translate.py
-It stops and names any text that has no translation yet. The picture of the app
-window stays in English, because the app itself is in English.
+It stops and names any text that has no translation yet. The words in the picture
+of the app window are the app's own, from its texts.py.
 """
 import re
 from pathlib import Path
@@ -28,8 +28,8 @@ TEXT = {
         "Los vídeos y el álbum que se muestran son ficticios. Getteraid no aloja ni ofrece contenido. Guarda solo vídeos y música que sean tuyos o que tengas permiso para descargar."),
     "Everything is on one screen": ("Tout est sur un seul écran", "Todo en una sola pantalla"),
     "The usual choices sit above the queue. The rest waits under More options.": (
-        "Les réglages courants sont au-dessus de la file d’attente. Les autres sont sous « More options ».",
-        "Los ajustes habituales están encima de la cola. Los demás, en «More options»."),
+        "Les réglages courants sont au-dessus de la file d’attente. Les autres sont sous « Plus d’options ».",
+        "Los ajustes habituales están encima de la cola. Los demás, en «Más opciones»."),
     "The marked part is cut from the saved file": ("La partie hachurée est retirée du fichier", "La parte rayada se quita del archivo"),
     "From 360p up to 4K": ("De 360p à la 4K", "Desde 360p hasta 4K"),
     "Set the highest resolution you want, or take the best one the video has.": (
@@ -65,18 +65,18 @@ TEXT = {
         "El título, los datos y la miniatura se guardan en el archivo, en la carpeta que elijas."),
     "Update with a button": ("Mise à jour en un clic", "Actualiza con un botón"),
     "YouTube changes often. Press Check to get the newest yt-dlp or spotDL, the downloaders inside.": (
-        "YouTube change souvent. Cliquez sur « Check » pour obtenir la dernière version de yt-dlp ou de spotDL, les outils de téléchargement intégrés.",
-        "YouTube cambia a menudo. Pulsa «Check» para obtener la última versión de yt-dlp o spotDL, las herramientas de descarga incluidas."),
+        "YouTube change souvent. Cliquez sur « Vérifier » pour obtenir la dernière version de yt-dlp ou de spotDL, les outils de téléchargement intégrés.",
+        "YouTube cambia a menudo. Pulsa «Buscar» para obtener la última versión de yt-dlp o spotDL, las herramientas de descarga incluidas."),
     "Three steps to a saved file": ("Trois étapes, et c’est enregistré", "Tres pasos y archivo guardado"),
     "Paste a link": ("Collez un lien", "Pega un enlace"),
     "Copy it from YouTube or Spotify and press Add. You can type a search instead.": (
-        "Copiez-le depuis YouTube ou Spotify et cliquez sur « Add ». Vous pouvez aussi taper une recherche.",
-        "Cópialo de YouTube o Spotify y pulsa «Add». También puedes escribir una búsqueda."),
+        "Copiez-le depuis YouTube ou Spotify et cliquez sur « Ajouter ». Vous pouvez aussi taper une recherche.",
+        "Cópialo de YouTube o Spotify y pulsa «Añadir». También puedes escribir una búsqueda."),
     "Choose how to save it": ("Choisissez les réglages", "Elige cómo guardarlo"),
     "Pick the resolution or song format, and the folder. Your choices stay set for next time.": (
         "Choisissez la résolution ou le format audio, et le dossier. Vos choix sont conservés pour la prochaine fois.",
         "Elige la resolución o el formato de audio, y la carpeta. Tus ajustes se conservan para la próxima vez."),
-    "Press Start downloads": ("Cliquez sur « Start downloads »", "Pulsa «Start downloads»"),
+    "Press Start downloads": ("Cliquez sur « Lancer les téléchargements »", "Pulsa «Iniciar descargas»"),
     "Watch the speed and time left, then open the folder from the app.": (
         "Suivez la vitesse et le temps restant, puis ouvrez le dossier depuis l’application.",
         "Mira la velocidad y el tiempo restante, y abre la carpeta desde la aplicación."),
@@ -88,8 +88,9 @@ TEXT = {
     "File size": ("Taille", "Tamaño"),
     "32 MB": ("32 Mo", "32 MB"),
     "Works on": ("Compatible", "Compatible"),
-    "App language": ("Langue", "Idioma"),
-    "English": ("L’application est en anglais", "La aplicación está en inglés"),
+    "Languages": ("Langues", "Idiomas"),
+    "English, French and Spanish. The setup screens are in English": (
+        "Français, anglais et espagnol. L’installation est en anglais", "Español, inglés y francés. La instalación está en inglés"),
     "First start": ("Au premier lancement", "Primer inicio"),
     "Downloads ffmpeg and Deno once, about 140 MB, unless your PC has them": (
         "Télécharge une seule fois ffmpeg et Deno, environ 140 Mo, sauf si votre PC les a déjà",
@@ -109,12 +110,12 @@ TEXT = {
         "Los tuyos y los que tengas permiso para guardar. Las condiciones de YouTube y Spotify limitan las descargas, y los derechos de autor varían según el país. Comprueba qué se aplica en tu caso."),
     "A download stopped working. How do I fix it?": ("Un téléchargement ne marche plus. Que faire ?", "Una descarga dejó de funcionar. ¿Cómo lo arreglo?"),
     "Press Check next to yt-dlp, or spotDL for Spotify links, and install the update, then start the download again. The Log page shows what went wrong if it still fails. You can send that text to": (
-        "Cliquez sur « Check » à côté de yt-dlp, ou de spotDL pour les liens Spotify, installez la mise à jour, puis relancez le téléchargement. S’il échoue encore, la page « Log » indique le problème. Vous pouvez envoyer ce texte à",
-        "Pulsa «Check» junto a yt-dlp, o junto a spotDL si el enlace es de Spotify, instala la actualización y vuelve a iniciar la descarga. Si sigue fallando, la página «Log» muestra el problema. Puedes enviar ese texto a"),
+        "Cliquez sur « Vérifier » à côté de yt-dlp, ou de spotDL pour les liens Spotify, installez la mise à jour, puis relancez le téléchargement. S’il échoue encore, la page « Journal » indique le problème. Vous pouvez envoyer ce texte à",
+        "Pulsa «Buscar» junto a yt-dlp, o junto a spotDL si el enlace es de Spotify, instala la actualización y vuelve a iniciar la descarga. Si sigue fallando, la página «Registro» muestra el problema. Puedes enviar ese texto a"),
     "How do I get a newer version?": ("Comment obtenir une version plus récente ?", "¿Cómo consigo una versión más reciente?"),
     "Press About in the app, then Check for updates. Version 1.0.0 doesn’t have that button, so download the setup file again to replace it.": (
-        "Dans l’application, cliquez sur « About », puis sur « Check for updates ». La version 1.0.0 n’a pas ce bouton : téléchargez de nouveau le fichier d’installation pour la remplacer.",
-        "En la aplicación, pulsa «About» y luego «Check for updates». La versión 1.0.0 no tiene ese botón, así que descarga de nuevo el instalador para reemplazarla."),
+        "Dans l’application, cliquez sur « À propos », puis sur « Rechercher des mises à jour ». La version 1.0.0 n’a pas ce bouton : téléchargez de nouveau le fichier d’installation pour la remplacer.",
+        "En la aplicación, pulsa «Acerca de» y luego «Buscar actualizaciones». La versión 1.0.0 no tiene ese botón, así que descarga de nuevo el instalador para reemplazarla."),
     "How do I remove Getteraid?": ("Comment désinstaller Getteraid ?", "¿Cómo desinstalo Getteraid?"),
     "Uninstall it from Windows Settings, under Apps. Your downloads stay where they are.": (
         "Désinstallez-le depuis les Paramètres de Windows, dans Applications. Vos téléchargements restent à leur place.",
@@ -134,8 +135,43 @@ TEXT = {
     "Contact:": ("Contact :", "Contacto:"),
 }
 
+# The words in the picture of the app window, as the app shows them
+WINDOW = {
+    "Log": ("Journal", "Registro"),
+    "Updates": ("Mises à jour", "Actualizaciones"),
+    "Check": ("Vérifier", "Buscar"),
+    "English": ("Anglais", "Inglés"),   # subtitles
+    "About": ("À propos", "Acerca de"),
+    "Paste a YouTube or Spotify link, or type a search": (
+        "Collez un lien YouTube ou Spotify, ou tapez une recherche", "Pega un enlace de YouTube o Spotify, o escribe una búsqueda"),
+    "Add": ("Ajouter", "Añadir"),
+    "Max resolution": ("Résolution maximale", "Resolución máxima"),
+    "Best available": ("La meilleure disponible", "La mejor disponible"),
+    "Format": ("Format", "Formato"),
+    "Subtitles": ("Sous-titres", "Subtítulos"),
+    "Save to": ("Enregistrer dans", "Guardar en"),
+    "Browse": ("Parcourir", "Examinar"),
+    "Open": ("Ouvrir", "Abrir"),
+    "Thumbnail and info": ("Miniature et informations", "Miniatura y datos"),
+    "Skip sponsors": ("Sans les sponsors", "Sin patrocinios"),
+    "Whole playlist": ("Playlist entière", "Lista completa"),
+    "Sunset drive along the coast": ("Coucher de soleil sur la côte", "Atardecer por la costa"),
+    "12:34 · about 326 MB · Open Roads": ("12:34 · environ 326 Mo · Routes ouvertes", "12:34 · aprox. 326 MB · Rutas abiertas"),
+    "Building a cabin in the mountains": ("Construire un chalet en montagne", "Construir una cabaña en la montaña"),
+    "18:44 · about 510 MB · Workshop Weekly": ("18:44 · environ 510 Mo · L’Atelier", "18:44 · aprox. 510 MB · El Taller"),
+    "64%": ("64 %", "64 %"),
+    "Night Drive": ("Route de nuit", "Ruta nocturna"),
+    "10 songs · 40:50 · The Example Band": ("10 chansons · 40:50 · Le Groupe Exemple", "10 canciones · 40:50 · La Banda Ejemplo"),
+    "Done": ("Terminé", "Listo"),
+    "Waiting": ("En attente", "En espera"),
+    "Clear queue": ("Vider la file", "Vaciar la cola"),
+    "Downloading 2 of 3": ("Téléchargement 2 sur 3", "Descargando 2 de 3"),
+    "Stop": ("Arrêter", "Detener"),
+    "Start downloads": ("Lancer les téléchargements", "Iniciar descargas"),
+}
+
 # Text that is the same in every language
-SAME = re.compile(r"[\d.p]+|Getteraid|M4A|MP3|Opus|FLAC|OGG|Bitcoin|Ethereum|bc1\w+|0x\w+|support@getteraid\.com|\.|EN|FR|ES|English|Français|Español")
+SAME = re.compile(r"[\d.p]+|Getteraid|M4A|MP3|MP4|Opus|FLAC|OGG|Bitcoin|Ethereum|bc1\w+|0x\w+|support@getteraid\.com|\.|YouTube|Spotify|yt-dlp|spotDL|C:\\Getteraid\\Download\\YouTube|EN|FR|ES|English|Français|Español")
 
 # Parts of the code: descriptions, labels for screen readers and the words on the Copy buttons
 CODE = {
@@ -154,6 +190,12 @@ CODE = {
     'aria-label="Copy the Ethereum address"': ('aria-label="Copier l’adresse Ethereum"', 'aria-label="Copiar la dirección de Ethereum"'),
     '"Copied" : "Selected"': ('"Copié" : "Sélectionné"', '"Copiado" : "Seleccionado"'),
     'textContent = "Copy"': ('textContent = "Copier"', 'textContent = "Copiar"'),
+    'i < now ? "Done" : i === now ? done + "%" : "Waiting"': (
+        'i < now ? "Terminé" : i === now ? done + "\u00a0%" : "En attente"', 'i < now ? "Listo" : i === now ? done + "\u00a0%" : "En espera"'),
+    '`Downloading ${now + 1} of ${rows.length}` : "All done"': (
+        '`Téléchargement ${now + 1} sur ${rows.length}` : "Tout est terminé"', '`Descargando ${now + 1} de ${rows.length}` : "Todo listo"'),
+    '<span class="pick" style="grid-column:1/-1">English': (
+        '<span class="pick" style="grid-column:1/-1">Français', '<span class="pick" style="grid-column:1/-1">Español'),
     '<html lang="en">': ('<html lang="fr">', '<html lang="es">'),
     'rel="canonical" href="https://getteraid.com/"': ('rel="canonical" href="https://getteraid.com/fr/"', 'rel="canonical" href="https://getteraid.com/es/"'),
     'og:url" content="https://getteraid.com/"': ('og:url" content="https://getteraid.com/fr/"', 'og:url" content="https://getteraid.com/es/"'),
@@ -170,14 +212,16 @@ CODE = {
 def translate(page, number):
     missing, used = [], set()
 
-    def text(match):
-        words = match[1].strip()
-        if words in TEXT and not match[0].startswith(">English</a"):
-            used.add(words)
-            return match[0].replace(words, TEXT[words][number])
-        if words and not SAME.fullmatch(words):
-            missing.append(words)
-        return match[0]
+    def translated(part, texts):
+        def text(match):
+            words = match[1].strip()
+            if words in texts:
+                used.add(words)
+                return match[0].replace(words, texts[words][number])
+            if words and not SAME.fullmatch(words):
+                missing.append(words)
+            return match[0]
+        return re.sub(r">([^<>]+)<", text, part)
 
     for english, others in CODE.items():
         if page.count(english) != 1:
@@ -185,10 +229,11 @@ def translate(page, number):
         page = page.replace(english, others[number])
     start, script = page.index("<header>"), page.rindex("<script>")
     window, after = page.index('<div class="bar">'), page.index('<p class="small note">')
-    pieces = [re.sub(r">([^<>]+)<(?:/a)?", text, part) for part in (page[start:window], page[after:script])]
-    # The language menu names each language in itself
-    page = page[:start] + pieces[0] + page[window:after] + pieces[1] + page[script:]
-    missing += [f"no longer on the page: {words}" for words in TEXT.keys() - used]
+    page = (
+        page[:start] + translated(page[start:window], TEXT) + translated(page[window:after], WINDOW)
+        + translated(page[after:script], TEXT) + page[script:]
+    )
+    missing += [f"no longer on the page: {words}" for words in (TEXT.keys() | WINDOW.keys()) - used]
     if missing:
         raise SystemExit("Fix these in translate.py:\n  " + "\n  ".join(missing))
     return page
