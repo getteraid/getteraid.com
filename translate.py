@@ -27,9 +27,6 @@ TEXT = {
         "Les vidéos et l’album affichés sont fictifs. Getteraid n’héberge et ne fournit aucun contenu. N’enregistrez que des vidéos et de la musique qui vous appartiennent ou que vous avez l’autorisation de télécharger.",
         "Los vídeos y el álbum que se muestran son ficticios. Getteraid no aloja ni ofrece contenido. Guarda solo vídeos y música que sean tuyos o que tengas permiso para descargar."),
     "Everything is on one screen": ("Tout est sur un seul écran", "Todo en una sola pantalla"),
-    "The usual choices sit above the queue. The rest waits under More options.": (
-        "Les réglages courants sont au-dessus de la file d’attente. Les autres sont sous « Plus d’options ».",
-        "Los ajustes habituales están encima de la cola. Los demás, en «Más opciones»."),
     "The marked part is cut from the saved file": ("La partie hachurée est retirée du fichier", "La parte rayada se quita del archivo"),
     "From 360p up to 4K": ("De 360p à la 4K", "Desde 360p hasta 4K"),
     "Set the highest resolution you want, or take the best one the video has.": (
@@ -109,13 +106,13 @@ TEXT = {
         "Les vôtres, et celles que vous avez l’autorisation d’enregistrer. Les conditions de YouTube et de Spotify limitent le téléchargement, et le droit d’auteur varie selon les pays. Vérifiez ce qui s’applique à vous.",
         "Los tuyos y los que tengas permiso para guardar. Las condiciones de YouTube y Spotify limitan las descargas, y los derechos de autor varían según el país. Comprueba qué se aplica en tu caso."),
     "A download stopped working. How do I fix it?": ("Un téléchargement ne marche plus. Que faire ?", "Una descarga dejó de funcionar. ¿Cómo lo arreglo?"),
-    "Press Check next to yt-dlp, or spotDL for Spotify links, and install the update, then start the download again. The Log page shows what went wrong if it still fails. You can send that text to": (
-        "Cliquez sur « Vérifier » à côté de yt-dlp, ou de spotDL pour les liens Spotify, installez la mise à jour, puis relancez le téléchargement. S’il échoue encore, la page « Journal » indique le problème. Vous pouvez envoyer ce texte à",
-        "Pulsa «Buscar» junto a yt-dlp, o junto a spotDL si el enlace es de Spotify, instala la actualización y vuelve a iniciar la descarga. Si sigue fallando, la página «Registro» muestra el problema. Puedes enviar ese texto a"),
+    "Press Check next to yt-dlp, or spotDL for Spotify links, and install the update, then start the download again. The Log page shows what went wrong if it still fails.": (
+        "Cliquez sur « Vérifier » à côté de yt-dlp, ou de spotDL pour les liens Spotify, installez la mise à jour, puis relancez le téléchargement. S’il échoue encore, la page « Journal » indique le problème.",
+        "Pulsa «Buscar» junto a yt-dlp, o junto a spotDL si el enlace es de Spotify, instala la actualización y vuelve a iniciar la descarga. Si sigue fallando, la página «Registro» muestra el problema."),
     "How do I get a newer version?": ("Comment obtenir une version plus récente ?", "¿Cómo consigo una versión más reciente?"),
-    "Press About in the app, then Check for updates. Version 1.0.0 doesn’t have that button, so download the setup file again to replace it.": (
-        "Dans l’application, cliquez sur « À propos », puis sur « Rechercher des mises à jour ». La version 1.0.0 n’a pas ce bouton : téléchargez de nouveau le fichier d’installation pour la remplacer.",
-        "En la aplicación, pulsa «Acerca de» y luego «Buscar actualizaciones». La versión 1.0.0 no tiene ese botón, así que descarga de nuevo el instalador para reemplazarla."),
+    "Press About in the app, then Check for updates.": (
+        "Dans l’application, cliquez sur « À propos », puis sur « Rechercher des mises à jour ».",
+        "En la aplicación, pulsa «Acerca de» y luego «Buscar actualizaciones»."),
     "How do I remove Getteraid?": ("Comment désinstaller Getteraid ?", "¿Cómo desinstalo Getteraid?"),
     "Uninstall it from Windows Settings, under Apps. Your downloads stay where they are.": (
         "Désinstallez-le depuis les Paramètres de Windows, dans Applications. Vos téléchargements restent à leur place.",
