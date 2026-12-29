@@ -173,6 +173,13 @@ SAME = re.compile(r"[\d.p]+|Getteraid|M4A|MP3|MP4|Opus|FLAC|OGG|Bitcoin|Ethereum
 
 # Parts of the code: titles, descriptions, labels for screen readers and the words on the Copy buttons
 CODE = {
+    "A free Windows app that saves YouTube videos in up to 4K, and songs from Spotify links as audio files.": (
+        "Une application Windows gratuite qui enregistre les vidéos YouTube jusqu’en 4K et les chansons de liens Spotify en fichiers audio.",
+        "Una aplicación gratuita de Windows que guarda vídeos de YouTube hasta en 4K y canciones de enlaces de Spotify como archivos de audio."),
+    "The words “Save YouTube videos and Spotify songs to your PC” above the Getteraid window": (
+        "Les mots « Save YouTube videos and Spotify songs to your PC » au-dessus de la fenêtre de Getteraid",
+        "Las palabras «Save YouTube videos and Spotify songs to your PC» encima de la ventana de Getteraid"),
+    '"url": "https://getteraid.com/"': ('"url": "https://getteraid.com/fr/"', '"url": "https://getteraid.com/es/"'),
     "<title>Getteraid – Free YouTube Video &amp; Music Downloader for Windows": (
         "<title>Getteraid – Téléchargeur gratuit de vidéos et musique YouTube pour Windows", "<title>Getteraid – Descargador gratis de vídeos y música de YouTube para Windows"),
     'og:title" content="Getteraid – Free YouTube Video &amp; Music Downloader for Windows"': (
