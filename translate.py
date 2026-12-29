@@ -29,9 +29,9 @@ TEXT = {
     "Everything is on one screen": ("Tout est sur un seul écran", "Todo en una sola pantalla"),
     "The marked part is cut from the saved file": ("La partie hachurée est retirée du fichier", "La parte rayada se quita del archivo"),
     "From 360p up to 4K": ("De 360p à la 4K", "Desde 360p hasta 4K"),
-    "Set the highest resolution you want, or take the best one the video has.": (
-        "Fixez la résolution maximale, ou prenez la meilleure disponible pour la vidéo.",
-        "Fija la resolución máxima que quieras o usa la mejor que tenga el vídeo."),
+    "Set the highest resolution you want, or take the best one the video has. You can also save only the audio, as M4A or MP3.": (
+        "Fixez la résolution maximale, ou prenez la meilleure disponible pour la vidéo. Vous pouvez aussi n’enregistrer que l’audio, en M4A ou en MP3.",
+        "Fija la resolución máxima que quieras o usa la mejor que tenga el vídeo. También puedes guardar solo el audio, en M4A o MP3."),
     "Skip sponsors": ("Sans les parties sponsorisées", "Sin patrocinios"),
     "Cuts out sponsor segments that viewers have reported to SponsorBlock.": (
         "Retire les passages sponsorisés que les spectateurs ont signalés à SponsorBlock.",
@@ -106,9 +106,9 @@ TEXT = {
         "Les vôtres, et celles que vous avez l’autorisation d’enregistrer. Les conditions de YouTube et de Spotify limitent le téléchargement, et le droit d’auteur varie selon les pays. Vérifiez ce qui s’applique à vous.",
         "Los tuyos y los que tengas permiso para guardar. Las condiciones de YouTube y Spotify limitan las descargas, y los derechos de autor varían según el país. Comprueba qué se aplica en tu caso."),
     "A download stopped working. How do I fix it?": ("Un téléchargement ne marche plus. Que faire ?", "Una descarga dejó de funcionar. ¿Cómo lo arreglo?"),
-    "Press Check next to yt-dlp, or spotDL for Spotify links, and install the update, then start the download again. The Log page shows what went wrong if it still fails.": (
-        "Cliquez sur « Vérifier » à côté de yt-dlp, ou de spotDL pour les liens Spotify, installez la mise à jour, puis relancez le téléchargement. S’il échoue encore, la page « Journal » indique le problème.",
-        "Pulsa «Buscar» junto a yt-dlp, o junto a spotDL si el enlace es de Spotify, instala la actualización y vuelve a iniciar la descarga. Si sigue fallando, la página «Registro» muestra el problema."),
+    "The queue says why it failed and has a Retry button. If it fails again, press Check next to yt-dlp, or spotDL for Spotify links, install the update and retry.": (
+        "La file d’attente indique la cause de l’échec et propose un bouton « Réessayer ». Si l’échec se répète, cliquez sur « Vérifier » à côté de yt-dlp, ou de spotDL pour les liens Spotify, installez la mise à jour et réessayez.",
+        "La cola indica por qué falló y tiene un botón «Reintentar». Si vuelve a fallar, pulsa «Buscar» junto a yt-dlp, o junto a spotDL si el enlace es de Spotify, instala la actualización y reinténtalo."),
     "How do I get a newer version?": ("Comment obtenir une version plus récente ?", "¿Cómo consigo una versión más reciente?"),
     "Press About in the app, then Check for updates.": (
         "Dans l’application, cliquez sur « À propos », puis sur « Rechercher des mises à jour ».",

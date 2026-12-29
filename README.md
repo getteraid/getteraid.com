@@ -1,6 +1,6 @@
 # getteraid.com
 
-The website of Getteraid. The setup file is `Getteraid-Setup-v1.2.0.exe`.
+The website of Getteraid. The setup file is `Getteraid-Setup-v1.3.0.exe`.
 
 The page uses the [Inter](https://rsms.me/inter/) typeface, under the license in `inter-license.txt`.
 
