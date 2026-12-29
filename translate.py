@@ -17,9 +17,10 @@ TEXT = {
     "Download": ("Télécharger", "Descargar"),
     "Save YouTube videos and Spotify songs": ("Enregistrez des vidéos YouTube et des chansons Spotify", "Guarda vídeos de YouTube y canciones de Spotify"),
     "to your PC": ("sur votre PC", "en tu PC"),
-    "Paste a link, pick the quality and press Start. Getteraid works through your queue and leaves the finished files in the folder you choose.": (
-        "Collez un lien, choisissez la qualité et lancez le téléchargement. Getteraid traite votre file d’attente et range les fichiers dans le dossier de votre choix.",
-        "Pega un enlace, elige la calidad e inicia la descarga. Getteraid procesa tu cola y deja los archivos en la carpeta que elijas."),
+    "Free for Windows 10 &amp; 11": ("Gratuit pour Windows 10 et 11", "Gratis para Windows 10 y 11"),
+    "Save YouTube videos in up to 4K and turn Spotify playlists into audio files with matching tracks from YouTube Music.": (
+        "Enregistrez des vidéos YouTube jusqu’en 4K et transformez vos playlists Spotify en fichiers audio, avec les titres correspondants trouvés sur YouTube Music.",
+        "Guarda vídeos de YouTube hasta en 4K y convierte listas de Spotify en archivos de audio con las canciones correspondientes de YouTube Music."),
     "Download for Windows": ("Télécharger pour Windows", "Descargar para Windows"),
     "See the features": ("Voir les fonctions", "Ver las funciones"),
     "Windows 10 and 11, 64-bit": ("Windows 10 et 11, 64 bits", "Windows 10 y 11, 64 bits"),
