@@ -129,9 +129,6 @@ TEXT = {
     "Built with yt-dlp, spotDL, ffmpeg and Deno. Getteraid is not affiliated with or endorsed by YouTube, Google or Spotify.": (
         "Créé avec yt-dlp, spotDL, ffmpeg et Deno. Getteraid n’est ni affilié à YouTube, Google ou Spotify, ni approuvé par eux.",
         "Creado con yt-dlp, spotDL, ffmpeg y Deno. Getteraid no está afiliado a YouTube, Google ni Spotify, ni cuenta con su respaldo."),
-    "This site counts visits and downloads without cookies. GoatCounter counts the visits.": (
-        "Ce site compte les visites et les téléchargements sans cookies. GoatCounter compte les visites.",
-        "Este sitio cuenta las visitas y las descargas sin cookies. GoatCounter cuenta las visitas."),
     "Contact:": ("Contact :", "Contacto:"),
 }
 
