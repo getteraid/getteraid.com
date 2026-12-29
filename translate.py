@@ -170,8 +170,12 @@ WINDOW = {
 # Text that is the same in every language
 SAME = re.compile(r"[\d.p]+|Getteraid|M4A|MP3|MP4|Opus|FLAC|OGG|Bitcoin|Ethereum|bc1\w+|0x\w+|support@getteraid\.com|\.|YouTube|Spotify|yt-dlp|spotDL|C:\\Getteraid\\Download\\YouTube|EN|FR|ES|English|Français|Español")
 
-# Parts of the code: descriptions, labels for screen readers and the words on the Copy buttons
+# Parts of the code: titles, descriptions, labels for screen readers and the words on the Copy buttons
 CODE = {
+    "<title>Getteraid – Free YouTube Video &amp; Music Downloader for Windows": (
+        "<title>Getteraid – Téléchargeur gratuit de vidéos et musique YouTube pour Windows", "<title>Getteraid – Descargador gratis de vídeos y música de YouTube para Windows"),
+    'og:title" content="Getteraid – Free YouTube Video &amp; Music Downloader for Windows"': (
+        'og:title" content="Getteraid – Téléchargeur gratuit de vidéos et musique YouTube pour Windows"', 'og:title" content="Getteraid – Descargador gratis de vídeos y música de YouTube para Windows"'),
     "Getteraid is a Windows app that saves YouTube videos as MP4 and songs from Spotify links as M4A or MP3. Paste a link, pick the quality and press Start.": (
         "Getteraid est une application Windows qui enregistre les vidéos YouTube en MP4 et les chansons de liens Spotify en M4A ou MP3. Collez un lien, choisissez la qualité et lancez le téléchargement.",
         "Getteraid es una aplicación de Windows que guarda vídeos de YouTube en MP4 y canciones de enlaces de Spotify en M4A o MP3. Pega un enlace, elige la calidad e inicia la descarga."),
