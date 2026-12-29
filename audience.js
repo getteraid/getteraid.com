@@ -25,7 +25,7 @@
     const kind = age > 0 && age <= 30 ? 'return' : 'first';
     if (save('ga-last',date)) gc.count({path:'ga-browser-'+kind, title:'Browser '+kind, event:true});
   }
-  if (strings) {
+  if (pref && strings) {
     const box = document.createElement('details');
     box.id = 'visit-preferences';
     box.style.cssText = 'max-width:640px;margin:22px auto 0;padding:0 22px;font-size:14px';
@@ -65,7 +65,8 @@
       cohort();
     };
     addEventListener('storage',sync);
-    if (pref) { box.open = true; box.scrollIntoView(); }
+    box.open = true;
+    box.scrollIntoView();
   }
   if (robot || pref || excluded()) return;
   const script = document.createElement('script');
