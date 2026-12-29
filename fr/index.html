@@ -324,6 +324,7 @@ footer .brand{color:var(--ink)}
 
 <footer><div class="wrap"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Getteraid</a><p>Créé avec yt-dlp, spotDL, ffmpeg et Deno. Getteraid n’est ni affilié à YouTube, Google ou Spotify, ni approuvé par eux.</p><p class="mail">Contact : <a href="mailto:support@getteraid.com">support@getteraid.com</a></p></div></footer>
 
+<script src="/audience.js"></script>
 <script>
 {
  // Close the language menu with Escape or a click elsewhere
@@ -335,7 +336,7 @@ footer .brand{color:var(--ink)}
  let counted = -Infinity;
  const get = document.getElementById("get");
  get.addEventListener("click", e => {
-  if (e.timeStamp - counted < 3000) return;
+  if (!window.getteraidCounts?.(e) || e.timeStamp - counted < 3000) return;
   counted = e.timeStamp;
   const body = get.href.match(/v([\d.]+)\.exe/)[1] + "-" + document.documentElement.lang;
   // Not sendBeacon, which ad blockers stop
@@ -377,6 +378,5 @@ footer .brand{color:var(--ink)}
  }, 160);
 }
 </script>
-<script data-goatcounter="https://getteraid.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
