@@ -1,9 +1,9 @@
-// No cross-site identifier. Only consenting browsers remember a UTC date.
+// No cross-site identifier. Only consenting browsers remember a Toronto date.
 (() => {
   const strings = {
-    en: ['Visit preferences', 'Exclude this browser from visit and download counts', 'Help count first and returning browsers', 'Optional. Save the last visit date on this device to recognize a return within 30 days. Send only first or returning to GoatCounter once per UTC day. No visitor ID. Clearing storage resets this choice.', 'Changes apply to future visits.'],
-    fr: ['Préférences de visite', 'Exclure ce navigateur des visites et téléchargements', 'Compter les nouveaux navigateurs et ceux qui reviennent', 'Facultatif. La date enregistrée ici permet de reconnaître un retour sous 30 jours. Seule la catégorie est envoyée à GoatCounter une fois par jour UTC, sans identifiant. Effacer les données réinitialise ce choix.', 'Les modifications concernent les prochaines visites.'],
-    es: ['Preferencias de visitas', 'Excluir este navegador de las visitas y descargas', 'Ayudar a contar los navegadores nuevos y recurrentes', 'Opcional. Guarda aquí la fecha de la última visita para reconocer un regreso en 30 días. Solo se envía la categoría a GoatCounter una vez por día UTC, sin identificador. Borrar los datos restablece esta opción.', 'Los cambios se aplican a futuras visitas.']
+    en: ['Visit preferences', 'Exclude this browser from visit and download counts', 'Help count first and returning browsers', 'Optional. Save the last visit date on this device to recognize a return within 30 days. Send only first or returning to GoatCounter once per Toronto day. No visitor ID. Clearing storage resets this choice.', 'Changes apply to future visits.'],
+    fr: ['Préférences de visite', 'Exclure ce navigateur des visites et téléchargements', 'Compter les nouveaux navigateurs et ceux qui reviennent', 'Facultatif. La date enregistrée ici permet de reconnaître un retour sous 30 jours. Seule la catégorie est envoyée à GoatCounter une fois par jour (heure de Toronto), sans identifiant. Effacer les données réinitialise ce choix.', 'Les modifications concernent les prochaines visites.'],
+    es: ['Preferencias de visitas', 'Excluir este navegador de las visitas y descargas', 'Ayudar a contar los navegadores nuevos y recurrentes', 'Opcional. Guarda aquí la fecha de la última visita para reconocer un regreso en 30 días. Solo se envía la categoría a GoatCounter una vez por día (hora de Toronto), sin identificador. Borrar los datos restablece esta opción.', 'Los cambios se aplican a futuras visitas.']
   }[document.documentElement.lang] || null;
   const pref = location.hash === '#visit-preferences';
   const robot = navigator.webdriver || /bot\b|spider|crawler|headless|lighthouse|pagespeed|facebookexternalhit|preview\b/i.test(navigator.userAgent);
@@ -19,7 +19,7 @@
   function cohort() {
     const gc = window.goatcounter;
     if (!opted() || excluded() || robot || !gc?.count || gc.filter?.() || document.hidden) return;
-    const date = new Date().toISOString().slice(0,10), last = read('ga-last');
+    const date = new Date().toLocaleDateString("sv-SE",{timeZone:"America/Toronto"}), last = read('ga-last');
     if (date === last) return;
     const age = (Date.parse(date)-Date.parse(last))/86400000;
     const kind = age > 0 && age <= 30 ? 'return' : 'first';
