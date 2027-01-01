@@ -200,10 +200,21 @@ dd a{margin-left:10px;color:var(--tint)}
 .coin{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
 .kofi{min-height:44px;padding:8px 20px;font-size:16px}
 .coins summary{justify-content:flex-start;gap:12px;width:fit-content;margin-top:10px;padding:10px 0;font-size:16px}
-.coins[open] summary{margin-bottom:8px}
-.coins[open] summary::after{rotate:225deg;margin-top:10px}
-.coins:not([open]) .hide,.coins[open] .show{display:none}
+.coins[open]>summary,.qr[open]>summary{margin-bottom:8px}
+.coins[open]>summary::after,.qr[open]>summary::after{rotate:225deg;margin-top:10px}
+details:not([open])>summary .hide,details[open]>summary .show{display:none}
 .coin h3{font-size:17px}
+.coin h3 span{display:block;color:var(--tint);font-weight:500;font-size:14px}
+.coin .btn.success{color:var(--good)}
+.coin .qr,.coin [role=status]{grid-column:1/-1}
+.coin .qr summary{margin:0;color:var(--tint);font-size:15px;min-height:44px}
+.coin .qr img{display:block;width:min(100%,205px);height:auto;margin:0 auto 12px;image-rendering:pixelated}
+.coin [role=status]{font-size:14px}
+.coin [role=status]:empty{position:absolute}
+@media(max-width:600px){
+ .give .coin{grid-template-columns:minmax(0,1fr)}
+ .give .coin .btn{grid-area:auto;margin-top:8px}
+}
 .coin code{grid-row:2;font:15px/1.5 Consolas,ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere;user-select:all}
 .coin .btn{grid-area:1/2/3/3;min-height:44px;min-width:92px;padding:8px 18px;border:0;color:inherit;font:600 16px Inter,"Segoe UI",sans-serif;cursor:pointer}
 

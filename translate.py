@@ -128,6 +128,12 @@ TEXT = {
         "Si l’application vous est utile, vous pouvez laisser un pourboire sur Ko-fi ou envoyer des bitcoins ou de l’ether.",
         "Si la aplicación te resulta útil, puedes dejar una propina en Ko-fi o enviar bitcoin o ether."),
     "Tip on Ko-fi": ("Laisser un pourboire sur Ko-fi", "Dejar una propina en Ko-fi"),
+    "Bitcoin network (BTC)": ("Réseau Bitcoin (BTC)", "Red Bitcoin (BTC)"),
+    "Ethereum mainnet (ETH)": ("Réseau principal Ethereum (ETH)", "Red principal de Ethereum (ETH)"),
+    "Show Bitcoin QR code": ("Afficher le code QR Bitcoin", "Mostrar el código QR de Bitcoin"),
+    "Hide Bitcoin QR code": ("Masquer le code QR Bitcoin", "Ocultar el código QR de Bitcoin"),
+    "Show Ethereum QR code": ("Afficher le code QR Ethereum", "Mostrar el código QR de Ethereum"),
+    "Hide Ethereum QR code": ("Masquer le code QR Ethereum", "Ocultar el código QR de Ethereum"),
     "Copy": ("Copier", "Copiar"),
     "Bitcoin and Ethereum payments can’t be reversed. Check the address before you send.": (
         "Les paiements en Bitcoin et en Ethereum sont irréversibles. Vérifiez l’adresse avant d’envoyer.",
@@ -256,7 +262,14 @@ CODE = {
     'aria-label="Song formats"': ('aria-label="Formats audio"', 'aria-label="Formatos de audio"'),
     'aria-label="Copy the Bitcoin address"': ('aria-label="Copier l’adresse Bitcoin"', 'aria-label="Copiar la dirección de Bitcoin"'),
     'aria-label="Copy the Ethereum address"': ('aria-label="Copier l’adresse Ethereum"', 'aria-label="Copiar la dirección de Ethereum"'),
-    '"Copied" : "Selected"': ('"Copié" : "Sélectionné"', '"Copiado" : "Seleccionado"'),
+    'alt="Bitcoin address QR code"': ('alt="Code QR de l’adresse Bitcoin"', 'alt="Código QR de la dirección de Bitcoin"'),
+    'alt="Ethereum address QR code"': ('alt="Code QR de l’adresse Ethereum"', 'alt="Código QR de la dirección de Ethereum"'),
+    '"✓ Copied" : "Copy"': ('"✓ Copié" : "Copier"', '"✓ Copiado" : "Copiar"'),
+    "Bitcoin address copied.": ("Adresse Bitcoin copiée.", "Dirección de Bitcoin copiada."),
+    "Ethereum address copied.": ("Adresse Ethereum copiée.", "Dirección de Ethereum copiada."),
+    "Copy failed. Select the address and copy it manually.": (
+        "Échec de la copie. Sélectionnez l’adresse et copiez-la manuellement.",
+        "No se pudo copiar. Selecciona la dirección y cópiala manualmente."),
     'textContent = "Copy"': ('textContent = "Copier"', 'textContent = "Copiar"'),
     'i < now ? "Done" : i === now ? done + "%" : "Waiting"': (
         'i < now ? "Terminé" : i === now ? done + "\u00a0%" : "En attente"', 'i < now ? "Listo" : i === now ? done + "\u00a0%" : "En espera"'),

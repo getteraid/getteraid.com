@@ -206,10 +206,21 @@ dd a{margin-left:10px;color:var(--tint)}
 .coin{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
 .kofi{min-height:44px;padding:8px 20px;font-size:16px}
 .coins summary{justify-content:flex-start;gap:12px;width:fit-content;margin-top:10px;padding:10px 0;font-size:16px}
-.coins[open] summary{margin-bottom:8px}
-.coins[open] summary::after{rotate:225deg;margin-top:10px}
-.coins:not([open]) .hide,.coins[open] .show{display:none}
+.coins[open]>summary,.qr[open]>summary{margin-bottom:8px}
+.coins[open]>summary::after,.qr[open]>summary::after{rotate:225deg;margin-top:10px}
+details:not([open])>summary .hide,details[open]>summary .show{display:none}
 .coin h3{font-size:17px}
+.coin h3 span{display:block;color:var(--tint);font-weight:500;font-size:14px}
+.coin .btn.success{color:var(--good)}
+.coin .qr,.coin [role=status]{grid-column:1/-1}
+.coin .qr summary{margin:0;color:var(--tint);font-size:15px;min-height:44px}
+.coin .qr img{display:block;width:min(100%,205px);height:auto;margin:0 auto 12px;image-rendering:pixelated}
+.coin [role=status]{font-size:14px}
+.coin [role=status]:empty{position:absolute}
+@media(max-width:600px){
+ .give .coin{grid-template-columns:minmax(0,1fr)}
+ .give .coin .btn{grid-area:auto;margin-top:8px}
+}
 .coin code{grid-row:2;font:15px/1.5 Consolas,ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere;user-select:all}
 .coin .btn{grid-area:1/2/3/3;min-height:44px;min-width:92px;padding:8px 18px;border:0;color:inherit;font:600 16px Inter,"Segoe UI",sans-serif;cursor:pointer}
 
@@ -336,8 +347,18 @@ footer .brand{color:var(--ink)}
  <div>
   <a class="btn main kofi" href="https://ko-fi.com/getteraid" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 9.500h1.500a2.500 2.500 0 0 1 0 5H17M8 2.500V5m5-2.500V5"/></svg>Dejar una propina en Ko-fi</a>
   <details class="coins"><summary><span class="show">Mostrar las direcciones de Bitcoin y Ethereum</span><span class="hide">Ocultar las direcciones de Bitcoin y Ethereum</span></summary>
-  <div class="coin"><h3>Bitcoin</h3><code id="btc">bc1q3r272nzx3faad5landcle6j2en79xjt5xyxdfm</code><button class="btn" data-copy="btc" aria-label="Copiar la dirección de Bitcoin">Copiar</button></div>
-  <div class="coin"><h3>Ethereum</h3><code id="eth">0xe7F21bd659A6DA0AFDfd7CB5640EAdf5866E33D4</code><button class="btn" data-copy="eth" aria-label="Copiar la dirección de Ethereum">Copiar</button></div>
+  <div class="coin"><h3>Bitcoin<span>Red Bitcoin (BTC)</span></h3><code id="btc">bc1q3r272nzx3faad5landcle6j2en79xjt5xyxdfm</code><button class="btn" data-copy="btc" aria-label="Copiar la dirección de Bitcoin">Copiar</button>
+   <p role="status" aria-atomic="true"></p>
+   <details class="qr"><summary><span class="show">Mostrar el código QR de Bitcoin</span><span class="hide">Ocultar el código QR de Bitcoin</span></summary>
+    <img src="/btc-qr.png" alt="Código QR de la dirección de Bitcoin" loading="lazy" width="205" height="205">
+   </details>
+  </div>
+  <div class="coin"><h3>Ethereum<span>Red principal de Ethereum (ETH)</span></h3><code id="eth">0xe7F21bd659A6DA0AFDfd7CB5640EAdf5866E33D4</code><button class="btn" data-copy="eth" aria-label="Copiar la dirección de Ethereum">Copiar</button>
+   <p role="status" aria-atomic="true"></p>
+   <details class="qr"><summary><span class="show">Mostrar el código QR de Ethereum</span><span class="hide">Ocultar el código QR de Ethereum</span></summary>
+    <img src="/eth-qr.png" alt="Código QR de la dirección de Ethereum" loading="lazy" width="205" height="205">
+   </details>
+  </div>
   <p class="small">Los pagos con Bitcoin y Ethereum no se pueden revertir. Comprueba la dirección antes de enviar.</p></details>
  </div>
 </div></section>
@@ -376,17 +397,29 @@ footer .brand{color:var(--ink)}
  // Copy buttons for the donation addresses
  for (const button of document.querySelectorAll("[data-copy]")) button.addEventListener("click", async () => {
   const code = document.getElementById(button.dataset.copy);
-  let copied = true;
+  const status = button.parentElement.querySelector("[role=status]");
+  clearTimeout(button.resetTimer);
+  status.textContent = "";
+  let copied = false;
   try {
    await navigator.clipboard.writeText(code.textContent);
+   copied = true;
   } catch {
-   // Browsers only offer the clipboard on secure pages. The older way also works without https.
-   getSelection().selectAllChildren(code);
-   copied = document.execCommand("copy");
-   if (copied) getSelection().removeAllRanges();
+   const selection = getSelection();
+   selection.selectAllChildren(code);
+   try { copied = document.execCommand("copy"); } catch {}
+   if (copied) selection.removeAllRanges();
   }
-  button.textContent = copied ? "Copiado" : "Seleccionado";
-  setTimeout(() => button.textContent = "Copiar", 2000);
+  button.classList.toggle("success", copied);
+  button.textContent = copied ? "✓ Copiado" : "Copiar";
+  status.textContent = copied
+   ? (code.id === "btc" ? "Dirección de Bitcoin copiada." : "Dirección de Ethereum copiada.")
+   : "No se pudo copiar. Selecciona la dirección y cópiala manualmente.";
+  button.resetTimer = setTimeout(() => {
+   button.classList.remove("success");
+   button.textContent = "Copiar";
+   status.textContent = "";
+  }, copied ? 3000 : 10000);
  });
 
  // The queue in the picture moves along: each video in turn
