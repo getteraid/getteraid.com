@@ -22,3 +22,4 @@
  .archive time{display:block;margin:4px 0 0}
  .archive .btn{padding-inline:12px;font-size:15px;width:100%;text-align:center}
 }
+.archive .trail{margin-bottom:18px;font-size:15px;color:var(--muted)}.trail a{color:var(--tint)}

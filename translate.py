@@ -5,6 +5,9 @@ It stops and names any text that has no translation yet. The words in the pictur
 of the app window are the app's own, from its texts.py.
 """
 import re
+import hashlib
+import subprocess
+from datetime import date
 import json
 from html import escape
 from pathlib import Path
@@ -302,11 +305,42 @@ def translate(page, number):
     return page
 
 
+history = json.loads((HERE / "history.json").read_text(encoding="utf-8"))
+manifest = json.loads((HERE / "latest.json").read_text(encoding="utf-8"))
+if history[0]["version"] != manifest["version"]:
+    raise SystemExit("The newest entry in history.json must match latest.json")
+
+
+version = manifest["version"]
+installer = manifest["file"]
+if not re.fullmatch(r"\d+\.\d+\.\d+", version) or installer != f"Getteraid-Setup-v{version}.exe":
+    raise SystemExit("Unexpected installer name or version")
+if hashlib.sha256((HERE / installer).read_bytes()).hexdigest() != manifest["sha256"]:
+    raise SystemExit("Installer checksum does not match latest.json")
+for entry in history:
+    date.fromisoformat(entry["iso"])
+if len({item["version"] for item in history}) != len(history):
+    raise SystemExit("Duplicate release version")
+
+
+def software(page):
+    def update(match):
+        data = json.loads(match[1])
+        data.update(softwareVersion=version, releaseNotes=data["url"]+"releases/",
+                    datePublished=history[0]["iso"], downloadUrl="https://getteraid.com/"+installer)
+        return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=1) + '\n</script>'
+    return re.sub(r'<script type="application/ld\+json">(.*?)</script>', update, page, count=1, flags=re.S)
+
+
 source = (HERE / "index.html").read_text(encoding="utf-8")
+source = re.sub(r'(?<=id="get" href=")[^"]+', installer, source)
+source = re.sub(r'(?<=<dt>Version</dt><dd>)[\d.]+', version, source)
+source = software(source)
+(HERE / "index.html").write_text(source, encoding="utf-8", newline="\n")
 for number, language in enumerate(("fr", "es")):
     folder = HERE / language
     folder.mkdir(exist_ok=True)
-    made = translate(source, number)
+    made = software(translate(source, number))
     # French puts a space that doesn't break before these marks
     if language == "fr":
         made = re.sub(r"(?<=[\w»]) (?=[?!:;»](?:[\s<\"]|\.|,))", "\u00a0", made[: made.rindex("<script>")]).replace("« ", "«\u00a0") + made[made.rindex("<script>"):]
@@ -314,12 +348,6 @@ for number, language in enumerate(("fr", "es")):
     print(f"{language}/index.html is ready")
 
 # Generate the release archive using the same navigation, typography and download handler.
-history = json.loads((HERE / "history.json").read_text(encoding="utf-8"))
-manifest = json.loads((HERE / "latest.json").read_text(encoding="utf-8"))
-if history[0]["version"] != manifest["version"]:
-    raise SystemExit("The newest entry in history.json must match latest.json")
-
-
 def archive(page, language, number):
     def label(key):
         words = TEXT if key in TEXT else HISTORY
@@ -331,12 +359,26 @@ def archive(page, language, number):
     home = "/" if language == "en" else f"/{language}/"
     title = label("Release notes")
     intro = label("What’s new in Getteraid for Windows.")
+    seo_title, description = {
+        "en": ("Getteraid Release Notes – Latest Updates & Version History",
+               "Explore Getteraid updates, new features, bug fixes and improvements for the free YouTube video and music downloader for Windows."),
+        "fr": ("Getteraid – Notes de version et historique des mises à jour",
+               "Découvrez les nouveautés, les correctifs et les améliorations de Getteraid, le logiciel gratuit pour télécharger des vidéos YouTube et de la musique sous Windows."),
+        "es": ("Getteraid – Notas de la versión e historial de actualizaciones",
+               "Descubre las novedades, correcciones y mejoras de Getteraid, la aplicación gratuita para descargar vídeos de YouTube y música en Windows."),
+    }[language]
     head = page[:page.index('<script type="application/ld+json">')]
-    head = re.sub(r'<title>.*?</title>', f'<title>{title} · Getteraid</title>', head)
-    head = re.sub(r'og:title" content="[^"]+"', f'og:title" content="{title} · Getteraid"', head)
-    head = re.sub(r'description" content="[^"]+"', f'description" content="{intro}"', head)
+    head = re.sub(r'<title>.*?</title>', f'<title>{escape(seo_title)}</title>', head)
+    head = re.sub(r'og:title" content="[^"]+"', f'og:title" content="{escape(seo_title)}"', head)
+    head = re.sub(r'description" content="[^"]+"', f'description" content="{escape(description)}"', head)
     head = re.sub(r'getteraid.com/((?:fr/|es/)?)"', r'getteraid.com/\1releases/"', head)
     head = re.sub(r'href="[^"]*favicon.ico"', 'href="/favicon.ico"', head)
+    url = "https://getteraid.com" + home
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Getteraid", "item": url},
+        {"@type": "ListItem", "position": 2, "name": title, "item": url+"releases/"},
+    ]}
+    head += '<script type="application/ld+json">\n' + json.dumps(crumbs, ensure_ascii=False, indent=1) + '\n</script>\n'
     shell = page[page.index("<style>"):page.index("<main")]
     shell = re.sub(r'url\([^)]*inter.woff2\)', 'url(/inter.woff2)', shell)
     shell = shell.replace('</head>', '<link rel="stylesheet" href="/releases/archive.css">\n</head>')
@@ -348,7 +390,7 @@ def archive(page, language, number):
     if manifest["file"] not in download:
         raise SystemExit("Download button does not match latest.json")
     download = re.sub(r'href="[^"]+\.exe"', f'href="/{manifest["file"]}"', download)
-    blocks = [f'<main class="archive wrap" id="top"><h1>{title}</h1><p class="lead">{intro}</p>']
+    blocks = [f'<main class="archive wrap" id="top"><p class="trail"><a href="{home}">Getteraid</a> / {title}</p><h1>{title}</h1><p class="lead">{intro}</p>']
     for i, entry in enumerate(history):
         version = "v" + entry["version"]
         date = label(entry["date"])
@@ -386,3 +428,21 @@ for number, language in enumerate(("fr", "es", "en")):
     folder.mkdir(exist_ok=True)
     page = archive((root / "index.html").read_text(encoding="utf-8"), language, number)
     (folder / "index.html").write_text(page, encoding="utf-8", newline="\n")
+
+
+# Keep unchanged URLs' dates even if the generator runs again on a later day.
+def update_date(match):
+    path = match[2] + "index.html"
+    if not (HERE / ".git").exists():
+        raise SystemExit("Run translate.py from a Git checkout for accurate sitemap dates")
+    previous = subprocess.run(["git", "show", "HEAD:" + path], cwd=HERE, capture_output=True)
+    unchanged = previous.returncode == 0 and previous.stdout.replace(b"\r\n", b"\n") == (HERE / path).read_bytes().replace(b"\r\n", b"\n")
+    if match[3] and unchanged:
+        return match[0]
+    return match[1] + "\n  <lastmod>" + date.today().isoformat() + "</lastmod>"
+
+
+sitemap = HERE / "sitemap.xml"
+xml = re.sub(r"(<loc>https://getteraid\.com/([^<]*)</loc>)(\s*<lastmod>[^<]*</lastmod>)?",
+             update_date, sitemap.read_text(encoding="utf-8"))
+sitemap.write_text(xml, encoding="utf-8", newline="\n")

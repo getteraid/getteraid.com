@@ -1,0 +1,29 @@
+name: Verify release pages and notify Bing
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/index.html"
+      - "latest.json"
+      - "history.json"
+      - "translate.py"
+      - "releases/archive.css"
+      - "sitemap.xml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check release files against the generator
+        run: |
+          python3 translate.py
+          git diff --exit-code
+      - name: Wait for the matching deployment and submit to Bing
+        run: python3 .github/indexnow.py
