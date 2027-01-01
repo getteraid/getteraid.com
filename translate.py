@@ -151,9 +151,6 @@ TEXT = {
     "The app is now in English, French and Spanish. Change the language in the menu above About.": (
         "L’application est maintenant en français, en anglais et en espagnol. Changez la langue dans le menu au-dessus de « À propos ».",
         "La aplicación ya está en español, inglés y francés. Cambia el idioma en el menú que está encima de «Acerca de»."),
-    "The Ethereum address for donations changed. Update before you send any.": (
-        "L’adresse Ethereum pour les dons a changé. Faites la mise à jour avant d’en envoyer.",
-        "La dirección de Ethereum para donaciones cambió. Actualiza antes de enviar una."),
     "Update from inside the app: press About, then Check for updates.": (
         "Mettez à jour depuis l’application : cliquez sur « À propos », puis sur « Rechercher des mises à jour ».",
         "Actualiza desde la aplicación: pulsa «Acerca de» y luego «Buscar actualizaciones»."),
