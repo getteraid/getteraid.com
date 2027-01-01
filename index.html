@@ -182,6 +182,10 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"";width:9px;height:9px;border:solid var(--tint);border-width:0 2px 2px 0;rotate:45deg;margin:6px 6px 0 0;flex:none}
 .faq [open]>summary::after{rotate:225deg;margin-top:11px}
 .faq details p{color:var(--muted);padding:0 40px 22px 0;max-width:40em}
+.faq ul{margin:0;color:var(--muted);padding:0 40px 22px 20px;max-width:40em}
+.faq li+li{margin-top:6px}
+time{margin-left:10px;color:var(--muted);font-size:15px;font-weight:400}
+dd a{margin-left:10px;color:var(--tint)}
 
 /* Donations */
 #donate{background:var(--panel);border-top:1px solid var(--line);padding:clamp(48px,6vw,80px) 0}
@@ -296,7 +300,7 @@ footer .brand{color:var(--ink)}
 <section id="download"><div class="wrap dl">
  <div><h2>Download Getteraid</h2><p class="lead">Run the setup file and open Getteraid from the Start menu. You don’t need to be an administrator.</p>
   <a class="btn main" id="get" href="Getteraid-Setup-v1.3.0.exe"><svg aria-hidden="true"><use href="#down"/></svg>Download for Windows</a></div>
- <dl><div><dt>Version</dt><dd>1.3.0</dd></div><div><dt>File size</dt><dd>32 MB</dd></div><div><dt>Works on</dt><dd>Windows 10 and 11, 64-bit</dd></div><div><dt>Languages</dt><dd>English, French and Spanish. The setup screens are in English</dd></div><div><dt>First start</dt><dd>Downloads ffmpeg and Deno once, about 140 MB, unless your PC has them</dd></div></dl>
+ <dl><div><dt>Version</dt><dd>1.3.0 <a href="#notes">Release notes</a></dd></div><div><dt>File size</dt><dd>32 MB</dd></div><div><dt>Works on</dt><dd>Windows 10 and 11, 64-bit</dd></div><div><dt>Languages</dt><dd>English, French and Spanish. The setup screens are in English</dd></div><div><dt>First start</dt><dd>Downloads ffmpeg and Deno once, about 140 MB, unless your PC has them</dd></div></dl>
 </div></section>
 
 <section id="questions" style="padding-top:0"><div class="wrap faq">
@@ -308,6 +312,17 @@ footer .brand{color:var(--ink)}
   <details><summary>A download stopped working. How do I fix it?</summary><p>The queue says why it failed and has a Retry button. If it fails again, press Check next to yt-dlp, or spotDL for Spotify links, install the update and retry.</p></details>
   <details><summary>How do I get a newer version?</summary><p>Press About in the app, then Check for updates.</p></details>
   <details><summary>How do I remove Getteraid?</summary><p>Uninstall it from Windows Settings, under Apps. Your downloads stay where they are.</p></details>
+ </div>
+</div></section>
+
+<section id="notes" style="padding-top:0"><div class="wrap faq">
+ <h2>Release notes</h2>
+ <div>
+  <details open><summary><span>1.3.0 <time datetime="2026-12-29">December 29, 2026</time></span></summary><ul><li>Save only the audio of a YouTube video, as M4A or MP3. Choose it under Format.</li><li>A failed download now says why in plain words.</li><li>Each failed download has its own Retry button.</li></ul></details>
+  <details><summary><span>1.2.0 <time datetime="2026-12-27">December 27, 2026</time></span></summary><ul><li>The app is now in English, French and Spanish. Change the language in the menu above About.</li></ul></details>
+  <details><summary><span>1.1.1 <time datetime="2026-12-27">December 27, 2026</time></span></summary><ul><li>The Ethereum address for donations changed. Update before you send any.</li></ul></details>
+  <details><summary><span>1.1.0 <time datetime="2026-12-27">December 27, 2026</time></span></summary><ul><li>Update from inside the app: press About, then Check for updates.</li></ul></details>
+  <details><summary><span>1.0.0 <time datetime="2026-12-27">December 27, 2026</time></span></summary><ul><li>The first version: YouTube videos up to 4K, songs from Spotify links, and a queue that remembers.</li></ul></details>
  </div>
 </div></section>
 

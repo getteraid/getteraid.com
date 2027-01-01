@@ -130,6 +130,36 @@ TEXT = {
     "Built with yt-dlp, spotDL, ffmpeg and Deno. Getteraid is not affiliated with or endorsed by YouTube, Google or Spotify.": (
         "Créé avec yt-dlp, spotDL, ffmpeg et Deno. Getteraid n’est ni affilié à YouTube, Google ou Spotify, ni approuvé par eux.",
         "Creado con yt-dlp, spotDL, ffmpeg y Deno. Getteraid no está afiliado a YouTube, Google ni Spotify, ni cuenta con su respaldo."),
+    "Release notes": (
+        "Notes de version",
+        "Notas de la versión"),
+    "December 29, 2026": (
+        "29 décembre 2026",
+        "29 de diciembre de 2026"),
+    "December 27, 2026": (
+        "27 décembre 2026",
+        "27 de diciembre de 2026"),
+    "Save only the audio of a YouTube video, as M4A or MP3. Choose it under Format.": (
+        "Enregistrez seulement l’audio d’une vidéo YouTube, en M4A ou en MP3. Choisissez-le sous « Format ».",
+        "Guarda solo el audio de un vídeo de YouTube, en M4A o MP3. Elígelo en «Formato»."),
+    "A failed download now says why in plain words.": (
+        "Un téléchargement qui échoue indique maintenant pourquoi, en termes simples.",
+        "Una descarga que falla ahora indica el motivo con palabras sencillas."),
+    "Each failed download has its own Retry button.": (
+        "Chaque téléchargement échoué a son propre bouton « Réessayer ».",
+        "Cada descarga fallida tiene su propio botón «Reintentar»."),
+    "The app is now in English, French and Spanish. Change the language in the menu above About.": (
+        "L’application est maintenant en français, en anglais et en espagnol. Changez la langue dans le menu au-dessus de « À propos ».",
+        "La aplicación ya está en español, inglés y francés. Cambia el idioma en el menú que está encima de «Acerca de»."),
+    "The Ethereum address for donations changed. Update before you send any.": (
+        "L’adresse Ethereum pour les dons a changé. Faites la mise à jour avant d’en envoyer.",
+        "La dirección de Ethereum para donaciones cambió. Actualiza antes de enviar una."),
+    "Update from inside the app: press About, then Check for updates.": (
+        "Mettez à jour depuis l’application : cliquez sur « À propos », puis sur « Rechercher des mises à jour ».",
+        "Actualiza desde la aplicación: pulsa «Acerca de» y luego «Buscar actualizaciones»."),
+    "The first version: YouTube videos up to 4K, songs from Spotify links, and a queue that remembers.": (
+        "La première version : vidéos YouTube jusqu’en 4K, chansons de liens Spotify et file d’attente qui se souvient.",
+        "La primera versión: vídeos de YouTube hasta en 4K, canciones de enlaces de Spotify y una cola que recuerda."),
     "Contact:": ("Contact :", "Contacto:"),
 }
 
