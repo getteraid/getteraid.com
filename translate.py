@@ -160,9 +160,6 @@ HISTORY = {
     "A playlist no longer counts as failed because some of its videos are unavailable.": (
         "Une playlist n’est plus marquée comme échouée parce que certaines de ses vidéos sont indisponibles.",
         "Una lista ya no aparece como fallida porque algunos de sus vídeos no estén disponibles."),
-    "Your own list of subtitle languages now starts with English only, instead of English and French. Settings you already have stay the same.": (
-        "Votre propre liste de langues de sous-titres commence maintenant avec l’anglais seul, au lieu de l’anglais et du français. Vos réglages existants ne changent pas.",
-        "Tu propia lista de idiomas de subtítulos ahora empieza solo con inglés, en lugar de inglés y francés. Los ajustes que ya tienes no cambian."),
     "December 29, 2026": (
         "29 décembre 2026",
         "29 de diciembre de 2026"),

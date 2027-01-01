@@ -23,10 +23,6 @@
       [
         "Improved",
         "A playlist no longer counts as failed because some of its videos are unavailable."
-      ],
-      [
-        "Improved",
-        "Your own list of subtitle languages now starts with English only, instead of English and French. Settings you already have stay the same."
       ]
     ]
   },
