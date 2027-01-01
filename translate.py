@@ -5,6 +5,8 @@ It stops and names any text that has no translation yet. The words in the pictur
 of the app window are the app's own, from its texts.py.
 """
 import re
+import json
+from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -133,6 +135,15 @@ TEXT = {
     "Release notes": (
         "Notes de version",
         "Notas de la versión"),
+    "Contact:": ("Contact :", "Contacto:"),
+}
+
+HISTORY = {
+    "New": ("Nouveauté", "Nuevo"),
+    "Improved": ("Amélioration", "Mejora"),
+    "Fixed": ("Correction", "Corrección"),
+    "Latest": ("Dernière version", "Última versión"),
+    "What’s new in Getteraid for Windows.": ("Les nouveautés de Getteraid pour Windows.", "Novedades de Getteraid para Windows."),
     "December 29, 2026": (
         "29 décembre 2026",
         "29 de diciembre de 2026"),
@@ -157,7 +168,6 @@ TEXT = {
     "The first version: YouTube videos up to 4K, songs from Spotify links, and a queue that remembers.": (
         "La première version : vidéos YouTube jusqu’en 4K, chansons de liens Spotify et file d’attente qui se souvient.",
         "La primera versión: vídeos de YouTube hasta en 4K, canciones de enlaces de Spotify y una cola que recuerda."),
-    "Contact:": ("Contact :", "Contacto:"),
 }
 
 # The words in the picture of the app window, as the app shows them
@@ -285,3 +295,74 @@ for number, language in enumerate(("fr", "es")):
         made = re.sub(r"(?<=[\w»]) (?=[?!:;»](?:[\s<\"]|\.|,))", "\u00a0", made[: made.rindex("<script>")]).replace("« ", "«\u00a0") + made[made.rindex("<script>"):]
     (folder / "index.html").write_text(made, encoding="utf-8", newline="\n")
     print(f"{language}/index.html is ready")
+
+# Generate the release archive using the same navigation, typography and download handler.
+history = json.loads((HERE / "history.json").read_text(encoding="utf-8"))
+manifest = json.loads((HERE / "latest.json").read_text(encoding="utf-8"))
+if history[0]["version"] != manifest["version"]:
+    raise SystemExit("The newest entry in history.json must match latest.json")
+
+
+def archive(page, language, number):
+    def label(key):
+        words = TEXT if key in TEXT else HISTORY
+        return escape(key if language == "en" else words[key][number])
+
+    home = "/" if language == "en" else f"/{language}/"
+    title = label("Release notes")
+    intro = label("What’s new in Getteraid for Windows.")
+    head = page[:page.index('<script type="application/ld+json">')]
+    head = re.sub(r'<title>.*?</title>', f'<title>{title} · Getteraid</title>', head)
+    head = re.sub(r'og:title" content="[^"]+"', f'og:title" content="{title} · Getteraid"', head)
+    head = re.sub(r'description" content="[^"]+"', f'description" content="{intro}"', head)
+    head = re.sub(r'getteraid.com/((?:fr/|es/)?)"', r'getteraid.com/\1releases/"', head)
+    head = re.sub(r'href="[^"]*favicon.ico"', 'href="/favicon.ico"', head)
+    shell = page[page.index("<style>"):page.index("<main")]
+    shell = re.sub(r'url\([^)]*inter.woff2\)', 'url(/inter.woff2)', shell)
+    shell = shell.replace('</head>', '<link rel="stylesheet" href="/releases/archive.css">\n</head>')
+    shell = shell.replace('href="#', f'href="{home}#').replace('<use href="'+home+'#', '<use href="#')
+    for code, path in (("en", "/"), ("fr", "/fr/"), ("es", "/es/")):
+        shell = re.sub(f'href="[^"]+" lang="{code}"', f'href="{path}releases/" lang="{code}"', shell)
+
+    download = re.search(r'<a class="btn main" id="get".*?</a>', page)[0]
+    if manifest["file"] not in download:
+        raise SystemExit("Download button does not match latest.json")
+    download = re.sub(r'href="[^"]+\.exe"', f'href="/{manifest["file"]}"', download)
+    blocks = [f'<main class="archive wrap" id="top"><h1>{title}</h1><p class="lead">{intro}</p>']
+    for i, entry in enumerate(history):
+        version = "v" + entry["version"]
+        date = label(entry["date"])
+        stamp = f'<time datetime="{entry["iso"]}">{date}</time>'
+        changes = "".join(f'<li><b>{label(kind)}</b><span>{label(note)}</span></li>'
+                          for kind, note in entry["changes"])
+        link = f'<a href="#{version}">{version}</a>'
+        if i == 0:
+            blocks.append(f'''<article id="{version}">
+ <h2>{link} <small>{label("Latest")}</small></h2>{stamp}
+ <ul>{changes}</ul>
+ {download}
+</article>''')
+        else:
+            blocks.append(f'''<details id="{version}">
+ <summary><span>{version} {stamp}</span></summary>
+ <ul>{changes}</ul>{link}
+</details>''')
+    footer = page[page.index("<footer>"):page.index(" // Copy buttons")]
+    footer = footer.replace('href="#top"', f'href="{home}"').replace('href="releases/"', 'href="#top"')
+    footer = footer.replace(' if (location.hash === "#notes") location.replace("releases/");', """
+ function revealVersion() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches(".archive details")) target.open = true;
+ }
+ addEventListener("hashchange", revealVersion);
+ revealVersion();
+ """.rstrip())
+    return head + shell + "\n".join(blocks) + "\n</main>\n" + footer + "}\n</script>\n</body>\n</html>\n"
+
+
+for number, language in enumerate(("fr", "es", "en")):
+    root = HERE if language == "en" else HERE / language
+    folder = root / "releases"
+    folder.mkdir(exist_ok=True)
+    page = archive((root / "index.html").read_text(encoding="utf-8"), language, number)
+    (folder / "index.html").write_text(page, encoding="utf-8", newline="\n")

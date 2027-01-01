@@ -21,4 +21,25 @@
   <xhtml:link rel="alternate" hreflang="es" href="https://getteraid.com/es/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://getteraid.com/"/>
  </url>
+ <url>
+  <loc>https://getteraid.com/releases/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://getteraid.com/releases/"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://getteraid.com/fr/releases/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://getteraid.com/es/releases/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://getteraid.com/releases/"/>
+ </url>
+ <url>
+  <loc>https://getteraid.com/fr/releases/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://getteraid.com/releases/"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://getteraid.com/fr/releases/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://getteraid.com/es/releases/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://getteraid.com/releases/"/>
+ </url>
+ <url>
+  <loc>https://getteraid.com/es/releases/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://getteraid.com/releases/"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://getteraid.com/fr/releases/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://getteraid.com/es/releases/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://getteraid.com/releases/"/>
+ </url>
 </urlset>

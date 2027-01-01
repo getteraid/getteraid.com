@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notas de la versión · Getteraid</title>
+<meta name="description" content="Novedades de Getteraid para Windows.">
+<meta name="theme-color" content="#121417">
+<meta name="google-site-verification" content="7y7fwtR14Yilb0dfG24biFSj05N55mtPJiSS1DeydD8">
+<link rel="canonical" href="https://getteraid.com/es/releases/">
+<link rel="alternate" hreflang="en" href="https://getteraid.com/releases/">
+<link rel="alternate" hreflang="fr" href="https://getteraid.com/fr/releases/">
+<link rel="alternate" hreflang="es" href="https://getteraid.com/es/releases/">
+<link rel="alternate" hreflang="x-default" href="https://getteraid.com/releases/">
+<meta property="og:title" content="Notas de la versión · Getteraid">
+<meta property="og:description" content="Novedades de Getteraid para Windows.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getteraid.com/es/releases/">
+<meta property="og:image" content="https://getteraid.com/preview.png">
+<meta property="og:image:alt" content="Las palabras «Save YouTube videos and Spotify songs to your PC» encima de la ventana de Getteraid">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<style>
+@font-face{font-family:Inter;src:url(/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Colors come from the app (gui.py) and its icon */
+:root{color-scheme:dark;--bg:#121417;--panel:#1a1d21;--control:#262a30;--line:#2c3138;--off:#3a4048;--ink:#eceef0;--muted:#a3abb5;--good:#4cc38a;--red:#d93f31;--indigo:#6c6cf0;--deep:#4343bd;--tint:#a9a9ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,dl,dd{margin:0;padding:0}
+h1,h2{font-weight:750;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,70px)}
+h2{font-size:clamp(32px,4.6vw,50px)}
+h3{font-size:20px;font-weight:650;letter-spacing:-.01em;line-height:1.3}
+p{text-wrap:pretty}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--tint);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.lead{color:var(--muted);font-size:clamp(17px,1.7vw,20px);max-width:36em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:12px;font-weight:650;text-decoration:none;background:var(--control);transition:background .15s}
+.btn:hover{background:#30353d}
+.btn.main{background:linear-gradient(#6464e8,var(--deep));color:#fff;box-shadow:inset 0 1px #ffffff40,0 10px 34px #4343bd66}
+.btn.main:hover{background:linear-gradient(#7474f2,#4d4dcb)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* Top bar */
+header{position:sticky;top:0;z-index:5;background:#121417e0;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff10}
+header .wrap{display:flex;align-items:center;gap:8px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:19px;text-decoration:none;margin-right:auto}
+.brand svg{width:36px;height:36px}
+header nav{display:flex;align-items:center;gap:4px}
+header nav a:not(.btn){padding:10px 14px;text-decoration:none;color:var(--muted);font-size:16px}
+header nav a:not(.btn):hover{color:var(--ink)}
+header .btn{min-height:44px;padding:8px 20px;font-size:16px;margin-left:8px;box-shadow:inset 0 1px #ffffff40}
+
+.lang{position:relative;border:0!important}
+.lang summary{padding:10px;font-size:16px;font-weight:600;gap:8px;align-items:center;min-height:44px}
+.lang summary::after,.lang[open] summary::after{width:7px;height:7px;margin:-4px 2px 0 0;rotate:45deg}
+.lang div{position:absolute;right:0;top:52px;min-width:150px;padding:6px;background:var(--panel);border:1px solid var(--off);border-radius:12px;box-shadow:0 16px 40px #000a}
+header .lang a:not(.btn){display:block;padding:10px 12px;border-radius:8px;color:var(--ink)}
+.lang a:hover,.lang a[aria-current]{background:var(--control)}
+
+/* Hero */
+.hero{position:relative;padding:clamp(56px,8vw,104px) 0 clamp(64px,8vw,110px);text-align:center;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-72px 0 0;z-index:-1;background:
+ radial-gradient(46% 44% at 50% 62%,#5656d670,#4343bd2e 55%,#0000),
+ linear-gradient(#ffffff08 1px,#0000 1px) 0 0/72px 72px,linear-gradient(90deg,#ffffff08 1px,#0000 1px) 50% 0/72px 72px;
+ mask:linear-gradient(#000 78%,#0000)}
+.hero h1{max-width:14em;margin-inline:auto}
+.free{margin-bottom:18px;color:var(--tint);font-size:clamp(16px,1.6vw,18px);font-weight:600}
+.hero h1 span{color:var(--tint)}
+.hero .lead{margin:24px auto 34px}
+.acts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.small{color:var(--muted);font-size:15px}
+.hero .small{margin-top:18px}
+
+/* The app window */
+.app{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:190px 1fr;text-align:left;background:var(--bg);border:1px solid #ffffff24;border-radius:14px;overflow:hidden;font-size:14px;line-height:1.35;box-shadow:0 40px 90px #0009,0 0 90px #6c6cf040}
+.bar{grid-column:1/-1;display:flex;align-items:center;gap:9px;height:36px;padding-left:12px;background:#0c0e10;color:var(--muted);font-size:13px}
+.bar svg:first-child{width:17px;height:17px}
+.bar .win{margin-left:auto;width:120px;height:36px}
+.side{background:var(--panel);padding:17px 10px 18px;display:flex;flex-direction:column;gap:4px}
+.side .brand{padding:0 7px 14px;font-size:18px;gap:10px;margin:0}
+.side .brand svg{width:34px;height:34px}
+.nav{display:flex;align-items:center;gap:9px;padding:9px;border-radius:8px;color:var(--muted)}
+.nav.on{background:var(--control);color:var(--ink)}
+.nav svg{width:19px;height:19px}
+.upd{margin-top:auto;padding:0 10px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+.upd b{grid-column:1/-1;color:var(--muted);font-size:13px}
+.b{background:var(--control);border-radius:7px;padding:8px 14px;text-align:center;white-space:nowrap}
+.pane{padding:22px 26px;display:grid;gap:16px}
+.r{display:flex;gap:10px}
+.in{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tall .in,.tall .b{padding-block:12px}
+.tall .in{color:var(--muted)}
+.tall .b{min-width:80px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lab{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+.pick{display:flex;justify-content:space-between;align-items:center;background:var(--control);border-radius:8px;padding:8px 11px;white-space:nowrap;overflow:hidden}
+.pick::after{content:"";width:7px;height:7px;border:solid var(--ink);border-width:0 2px 2px 0;rotate:45deg;margin:-3px 4px 0 8px;flex:none}
+.sw{display:flex;flex-wrap:wrap;gap:10px 22px}
+.sw span{display:flex;align-items:center;gap:9px}
+.sw span::before{content:"";width:34px;height:18px;border-radius:9px;background:radial-gradient(circle at 9px 50%,#fff 7.5px,#0000 8px) var(--off)}
+.sw .on::before{background:radial-gradient(circle at 25px 50%,#fff 7.5px,#0000 8px) var(--red)}
+.q{background:var(--panel);border-radius:10px;padding:14px;display:grid;gap:14px}
+.it{display:grid;grid-template-columns:96px 1fr auto;gap:2px 13px;align-items:center}
+.it>svg{width:96px;height:54px;border-radius:3px;grid-row:1/3}
+.it b{align-self:end;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it small{align-self:start;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it i{font-style:normal;font-size:13px;color:var(--muted);grid-area:1/3/3/4;font-variant-numeric:tabular-nums}
+.it.done i{color:var(--good)}
+.it u{grid-column:2/4;height:4px;border-radius:2px;background:var(--control);overflow:hidden}
+.it u::before{content:"";display:block;height:100%;width:var(--p,0%);background:#e5483a;border-radius:2px}
+.it.song u::before{background:#1db954}
+.it:not(.run) u{visibility:hidden}
+.foot{display:flex;align-items:center;gap:12px}
+.foot .b{padding:12px 18px}
+.foot .go{background:var(--red);color:#fff;font-weight:650}
+.foot span{color:var(--muted);margin-right:auto}
+.note{max-width:44em;margin:30px auto 0}
+
+/* Features */
+section{padding:clamp(64px,8vw,112px) 0}
+.head{text-align:center;margin-bottom:clamp(36px,4vw,56px)}
+.head .lead{margin:16px auto 0}
+.feats{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{grid-column:span 2;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:8px}
+.card.wide{grid-column:span 3;padding:30px}
+.card p{color:var(--muted);font-size:16px}
+.card>svg{width:30px;height:30px;color:var(--tint);margin-bottom:10px}
+.card.music{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:24px 48px;flex-wrap:wrap;background:#1db954;border-color:#1db954;color:#08210f}
+.music>div{flex:1 1 340px;max-width:40em}.music p{color:#08210f;margin-top:8px}
+.music ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.music li{background:#08210f;color:#fff;border-radius:8px;padding:8px 14px;font-weight:600;font-size:16px}
+.demo{margin-bottom:20px;height:176px;border-radius:12px;background:linear-gradient(150deg,#34348f,#23234f);display:grid;align-content:center;padding:0 clamp(16px,3vw,32px);font-size:15px}
+.res{gap:9px}
+.res div{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+.res div::before{content:"";order:1;height:14px;width:var(--w);border-radius:4px;background:#fff;opacity:var(--o)}
+.res span{width:52px}
+.cut{gap:14px}
+.cut div{display:flex;height:44px;gap:4px}
+.cut div *{border-radius:7px;background:#ffffffd9}
+.cut s{background:repeating-linear-gradient(135deg,#ffffff50 0 5px,#0000 5px 10px)!important;outline:1px dashed #ffffff90;outline-offset:-1px;display:grid;place-items:center}
+.cut p{color:#fff;font-size:15px}
+
+/* Steps */
+.band{background:linear-gradient(#5252cf,#3d3dae);color:#fff}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid #ffffff80;padding-top:20px}
+.steps li::before{content:counter(s);display:block;font-size:52px;font-weight:750;line-height:1;letter-spacing:-.04em;margin-bottom:18px}
+.steps p{margin-top:8px;color:#ececff}
+.band .head{text-align:left}
+
+/* Download */
+.dl{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.dl .lead{margin:18px 0 28px}
+.dl dl{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px 28px}
+.dl dl div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.dl dl div:last-child{border:0}
+dt{color:var(--muted)}
+
+/* Questions */
+.faq{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,5vw,72px);padding-top:0}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:19px 0;font-weight:600;font-size:18px;line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border:solid var(--tint);border-width:0 2px 2px 0;rotate:45deg;margin:6px 6px 0 0;flex:none}
+.faq [open]>summary::after{rotate:225deg;margin-top:11px}
+.faq details p{color:var(--muted);padding:0 40px 22px 0;max-width:40em}
+.faq ul{margin:0;color:var(--muted);padding:0 40px 22px 20px;max-width:40em}
+.faq li+li{margin-top:6px}
+time{margin-left:10px;color:var(--muted);font-size:15px;font-weight:400}
+dd a{margin-left:10px;color:var(--tint)}
+
+/* Donations */
+#donate{background:var(--panel);border-top:1px solid var(--line);padding:clamp(48px,6vw,80px) 0}
+.give{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(24px,5vw,72px);align-items:center}
+.give .lead{margin-top:16px}
+.coin{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.kofi{width:100%;margin-bottom:12px}
+.coin h3{font-size:17px}
+.coin code{grid-row:2;font:15px/1.5 Consolas,ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere;user-select:all}
+.coin .btn{grid-area:1/2/3/3;min-height:44px;min-width:92px;padding:8px 18px;border:0;color:inherit;font:600 16px Inter,"Segoe UI",sans-serif;cursor:pointer}
+
+footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--muted);font-size:15px}
+footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:16px 56px;align-items:center}
+footer .brand{color:var(--ink)}
+.mail a{color:var(--ink);display:inline-block;padding:10px 0}
+
+@media(max-width:860px){
+ header nav>a:not(.btn){display:none}
+ footer .mail{grid-column:2}
+ .card,.card.wide{grid-column:span 3}
+ .card.music{grid-column:1/-1}
+ .dl,.faq,.give{grid-template-columns:1fr}
+ .app{grid-template-columns:1fr}.side{display:none}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ .card,.card.wide{grid-column:span 6;padding:24px}
+ .steps{grid-template-columns:1fr}
+ .pane{padding:16px 14px;gap:14px}
+ .three{grid-template-columns:1.8fr 1fr}.three>div:last-child{display:none}
+ .it{grid-template-columns:72px 1fr}.it>svg{width:72px;height:41px;grid-row:1/3}
+ .it i{grid-area:auto;grid-column:2/3}.it u{grid-column:1/-1}.it:not(.run) u{display:none}
+ .foot span,.foot .clear.b{display:none}.foot .go{flex:1;white-space:normal}.foot .b{padding-inline:12px}.foot{align-items:stretch}.foot .b{display:grid;place-items:center}
+ .acts .btn{width:100%}
+ footer .wrap{grid-template-columns:1fr}footer .mail{grid-column:1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="/releases/archive.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#6C6CF0"/><stop offset="1" stop-color="#4343BD"/></linearGradient>
+ <linearGradient id="d1" x2="0" y2="1"><stop stop-color="#2c5a80"/><stop offset="1" stop-color="#c9a48c"/></linearGradient>
+ <linearGradient id="d2" x2="0" y2="1"><stop stop-color="#5a2a86"/><stop offset="1" stop-color="#ef8a62"/></linearGradient>
+ <linearGradient id="d3" x2="0" y2="1"><stop stop-color="#0c1030"/><stop offset="1" stop-color="#36408f"/></linearGradient></defs>
+ <symbol id="logo" viewBox="0 0 256 256"><rect x="8" y="8" width="240" height="240" rx="56" fill="url(#g)"/><path d="M180 78A72 72 0 1 0 200 128H146" fill="none" stroke="#fff" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 120.5h76l-38 40.5Z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header><div class="wrap">
+ <a class="brand" href="/es/#top"><svg aria-hidden="true"><use href="#logo"/></svg>Getteraid</a>
+ <nav aria-label="Menú principal"><a href="/es/#features">Funciones</a><a href="/es/#how">Cómo funciona</a><a href="/es/#questions">Preguntas</a><details class="lang"><summary aria-label="Idioma: español">ES</summary><div><a href="/releases/" lang="en">English</a><a href="/fr/releases/" lang="fr">Français</a><a href="/es/releases/" lang="es" aria-current="page">Español</a></div></details><a class="btn main" href="/es/#download">Descargar</a></nav>
+</div></header>
+
+<main class="archive wrap" id="top"><h1>Notas de la versión</h1><p class="lead">Novedades de Getteraid para Windows.</p>
+<article id="v1.3.0">
+ <h2><a href="#v1.3.0">v1.3.0</a> <small>Última versión</small></h2><time datetime="2026-12-29">29 de diciembre de 2026</time>
+ <ul><li><b>Nuevo</b><span>Guarda solo el audio de un vídeo de YouTube, en M4A o MP3. Elígelo en «Formato».</span></li><li><b>Mejora</b><span>Una descarga que falla ahora indica el motivo con palabras sencillas.</span></li><li><b>Mejora</b><span>Cada descarga fallida tiene su propio botón «Reintentar».</span></li></ul>
+ <a class="btn main" id="get" href="/Getteraid-Setup-v1.3.0.exe"><svg aria-hidden="true"><use href="#down"/></svg>Descargar para Windows</a>
+</article>
+<details id="v1.2.0">
+ <summary><span>v1.2.0 <time datetime="2026-12-27">27 de diciembre de 2026</time></span></summary>
+ <ul><li><b>Nuevo</b><span>La aplicación ya está en español, inglés y francés. Cambia el idioma en el menú que está encima de «Acerca de».</span></li></ul><a href="#v1.2.0">v1.2.0</a>
+</details>
+<details id="v1.1.0">
+ <summary><span>v1.1.0 <time datetime="2026-12-27">27 de diciembre de 2026</time></span></summary>
+ <ul><li><b>Nuevo</b><span>Actualiza desde la aplicación: pulsa «Acerca de» y luego «Buscar actualizaciones».</span></li></ul><a href="#v1.1.0">v1.1.0</a>
+</details>
+<details id="v1.0.0">
+ <summary><span>v1.0.0 <time datetime="2026-12-27">27 de diciembre de 2026</time></span></summary>
+ <ul><li><b>Nuevo</b><span>La primera versión: vídeos de YouTube hasta en 4K, canciones de enlaces de Spotify y una cola que recuerda.</span></li></ul><a href="#v1.0.0">v1.0.0</a>
+</details>
+</main>
+<footer><div class="wrap"><a class="brand" href="/es/"><svg aria-hidden="true"><use href="#logo"/></svg>Getteraid</a><p>Creado con yt-dlp, spotDL, ffmpeg y Deno. Getteraid no está afiliado a YouTube, Google ni Spotify, ni cuenta con su respaldo.</p><p class="mail"><a href="#top">Notas de la versión</a><br>Contacto: <a href="mailto:support@getteraid.com">support@getteraid.com</a></p></div></footer>
+
+<script src="/audience.js" defer></script>
+<script>
+{
+
+ function revealVersion() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches(".archive details")) target.open = true;
+ }
+ addEventListener("hashchange", revealVersion);
+ revealVersion();
+ // Close the language menu with Escape or a click elsewhere
+ const lang = document.querySelector(".lang");
+ addEventListener("click", e => { if (!lang.contains(e.target)) lang.open = false; });
+ addEventListener("keydown", e => { if (e.key === "Escape") lang.open = false; });
+
+ // Count downloads, with only the version and the page's language. A double-click is one download.
+ // Leaves out bots and excluded browsers. This must not need audience.js, which ad blockers can stop,
+ // so keep the list of bots the same as the one there.
+ const counts = e => {
+  if (!e.isTrusted || navigator.webdriver || /bot\b|spider|crawler|headless|lighthouse|pagespeed|facebookexternalhit|preview\b/i.test(navigator.userAgent)) return false;
+  try { if (localStorage.getItem("skipgc") === "t") return false; } catch {}
+  try { if (window.goatcounter?.filter?.()) return false; } catch {}
+  return true;
+ };
+ let counted = -Infinity;
+ const get = document.getElementById("get");
+ get.addEventListener("click", e => {
+  if (!counts(e) || e.timeStamp - counted < 3000) return;
+  counted = e.timeStamp;
+  const body = get.href.match(/v([\d.]+)\.exe/)[1] + "-" + document.documentElement.lang;
+  // Not sendBeacon, which ad blockers stop
+  fetch("https://getteraid-downloads.d-e29.workers.dev", {method: "POST", mode: "no-cors", keepalive: true, body}).catch(() => {});
+ });
+
+}
+</script>
+</body>
+</html>
