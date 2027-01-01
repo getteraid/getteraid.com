@@ -198,7 +198,11 @@ dd a{margin-left:10px;color:var(--tint)}
 .give{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(24px,5vw,72px);align-items:center}
 .give .lead{margin-top:16px}
 .coin{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
-.kofi{width:100%;margin-bottom:12px}
+.kofi{min-height:44px;padding:8px 20px;font-size:16px}
+.coins summary{justify-content:flex-start;gap:12px;width:fit-content;margin-top:10px;padding:10px 0;font-size:16px}
+.coins[open] summary{margin-bottom:8px}
+.coins[open] summary::after{rotate:225deg;margin-top:10px}
+.coins:not([open]) .hide,.coins[open] .show{display:none}
 .coin h3{font-size:17px}
 .coin code{grid-row:2;font:15px/1.5 Consolas,ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere;user-select:all}
 .coin .btn{grid-area:1/2/3/3;min-height:44px;min-width:92px;padding:8px 18px;border:0;color:inherit;font:600 16px Inter,"Segoe UI",sans-serif;cursor:pointer}

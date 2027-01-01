@@ -138,6 +138,8 @@ TEXT = {
     "Release notes": (
         "Notes de version",
         "Notas de la versión"),
+    "Show Bitcoin and Ethereum addresses": ("Afficher les adresses Bitcoin et Ethereum", "Mostrar las direcciones de Bitcoin y Ethereum"),
+    "Hide Bitcoin and Ethereum addresses": ("Masquer les adresses Bitcoin et Ethereum", "Ocultar las direcciones de Bitcoin y Ethereum"),
     "Contact:": ("Contact :", "Contacto:"),
 }
 

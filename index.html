@@ -204,7 +204,11 @@ dd a{margin-left:10px;color:var(--tint)}
 .give{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(24px,5vw,72px);align-items:center}
 .give .lead{margin-top:16px}
 .coin{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
-.kofi{width:100%;margin-bottom:12px}
+.kofi{min-height:44px;padding:8px 20px;font-size:16px}
+.coins summary{justify-content:flex-start;gap:12px;width:fit-content;margin-top:10px;padding:10px 0;font-size:16px}
+.coins[open] summary{margin-bottom:8px}
+.coins[open] summary::after{rotate:225deg;margin-top:10px}
+.coins:not([open]) .hide,.coins[open] .show{display:none}
 .coin h3{font-size:17px}
 .coin code{grid-row:2;font:15px/1.5 Consolas,ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere;user-select:all}
 .coin .btn{grid-area:1/2/3/3;min-height:44px;min-width:92px;padding:8px 18px;border:0;color:inherit;font:600 16px Inter,"Segoe UI",sans-serif;cursor:pointer}
@@ -331,9 +335,10 @@ footer .brand{color:var(--ink)}
  <div><h2>Support Getteraid</h2><p class="lead">If the app is useful to you, you can leave a tip on Ko-fi, or send Bitcoin or Ethereum.</p></div>
  <div>
   <a class="btn main kofi" href="https://ko-fi.com/getteraid" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 9.500h1.500a2.500 2.500 0 0 1 0 5H17M8 2.500V5m5-2.500V5"/></svg>Tip on Ko-fi</a>
+  <details class="coins"><summary><span class="show">Show Bitcoin and Ethereum addresses</span><span class="hide">Hide Bitcoin and Ethereum addresses</span></summary>
   <div class="coin"><h3>Bitcoin</h3><code id="btc">bc1q3r272nzx3faad5landcle6j2en79xjt5xyxdfm</code><button class="btn" data-copy="btc" aria-label="Copy the Bitcoin address">Copy</button></div>
   <div class="coin"><h3>Ethereum</h3><code id="eth">0xe7F21bd659A6DA0AFDfd7CB5640EAdf5866E33D4</code><button class="btn" data-copy="eth" aria-label="Copy the Ethereum address">Copy</button></div>
-  <p class="small">Bitcoin and Ethereum payments can’t be reversed. Check the address before you send.</p>
+  <p class="small">Bitcoin and Ethereum payments can’t be reversed. Check the address before you send.</p></details>
  </div>
 </div></section>
 </main>
