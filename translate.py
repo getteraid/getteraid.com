@@ -44,17 +44,17 @@ TEXT = {
         "Getteraid lit la liste des titres sur Spotify, trouve chaque chanson sur YouTube Music et enregistre cet audio avec son titre et sa pochette.",
         "Getteraid lee la lista de canciones en Spotify, busca cada una en YouTube Music y guarda ese audio con su título y su portada."),
     "A queue that remembers": ("Une file d’attente qui se souvient", "Una cola que se conserva"),
-    "Add as many links as you like. Close the app and the list is there next time.": (
-        "Ajoutez autant de liens que vous voulez. Fermez l’application, la liste sera là la prochaine fois.",
-        "Añade todos los enlaces que quieras. Cierra la aplicación y la lista seguirá ahí la próxima vez."),
+    "Paste as many links as you like, one per line. Close the app and the list is there next time.": (
+        "Collez autant de liens que vous voulez, un par ligne. Fermez l’application, la liste sera là la prochaine fois.",
+        "Pega todos los enlaces que quieras, uno por línea. Cierra la aplicación y la lista seguirá ahí la próxima vez."),
     "Subtitles inside the video": ("Sous-titres dans la vidéo", "Subtítulos dentro del vídeo"),
     "English, every language or your own list, built into the MP4.": (
         "Anglais, toutes les langues ou votre propre liste, intégrés au MP4.",
         "Inglés, todos los idiomas o tu propia lista, incluidos en el MP4."),
     "Whole playlists": ("Playlists entières", "Listas completas"),
-    "Turn on one switch and a playlist link saves every video in it.": (
-        "Activez une option, et un lien de playlist enregistre toutes ses vidéos.",
-        "Activa una opción y el enlace de una lista guardará todos sus vídeos."),
+    "Turn on one switch and a playlist link saves every video in it. Press Sync later to get only what was added.": (
+        "Activez une option, et un lien de playlist enregistre toutes ses vidéos. Plus tard, cliquez sur « Synchroniser » pour télécharger seulement les ajouts.",
+        "Activa una opción y el enlace de una lista guardará todos sus vídeos. Más adelante, pulsa «Sincronizar» para descargar solo lo nuevo."),
     "Details before you start": ("Les détails avant de commencer", "Los detalles antes de empezar"),
     "Each video shows its picture, length and estimated size in the queue.": (
         "Chaque vidéo affiche son image, sa durée et sa taille estimée dans la file d’attente.",
@@ -64,9 +64,9 @@ TEXT = {
         "Le titre, les informations et la miniature sont enregistrés dans le fichier, dans le dossier choisi.",
         "El título, los datos y la miniatura se guardan en el archivo, en la carpeta que elijas."),
     "Update with a button": ("Mise à jour en un clic", "Actualiza con un botón"),
-    "YouTube changes often. Press Check to get the newest yt-dlp or spotDL, the downloaders inside.": (
-        "YouTube change souvent. Cliquez sur « Vérifier » pour obtenir la dernière version de yt-dlp ou de spotDL, les outils de téléchargement intégrés.",
-        "YouTube cambia a menudo. Pulsa «Buscar» para obtener la última versión de yt-dlp o spotDL, las herramientas de descarga incluidas."),
+    "Getteraid looks for new versions when it opens, also of yt-dlp and spotDL, the downloaders inside. Press Update to install them.": (
+        "À l’ouverture, Getteraid recherche les nouvelles versions, y compris celles de yt-dlp et de spotDL, les outils de téléchargement intégrés. Cliquez sur « Mettre à jour » pour les installer.",
+        "Al abrirse, Getteraid busca nuevas versiones, también de yt-dlp y spotDL, las herramientas de descarga incluidas. Pulsa «Actualizar» para instalarlas."),
     "Three steps to a saved file": ("Trois étapes, et c’est enregistré", "Tres pasos y archivo guardado"),
     "Paste a link": ("Collez un lien", "Pega un enlace"),
     "Copy it from YouTube or Spotify and press Add. You can type a search instead.": (
@@ -113,9 +113,9 @@ TEXT = {
         "La file d’attente indique la cause de l’échec et propose un bouton « Réessayer ». Si l’échec se répète, cliquez sur « Vérifier » à côté de yt-dlp, ou de spotDL pour les liens Spotify, installez la mise à jour et réessayez.",
         "La cola indica por qué falló y tiene un botón «Reintentar». Si vuelve a fallar, pulsa «Buscar» junto a yt-dlp, o junto a spotDL si el enlace es de Spotify, instala la actualización y reinténtalo."),
     "How do I get a newer version?": ("Comment obtenir une version plus récente ?", "¿Cómo consigo una versión más reciente?"),
-    "Press About in the app, then Check for updates.": (
-        "Dans l’application, cliquez sur « À propos », puis sur « Rechercher des mises à jour ».",
-        "En la aplicación, pulsa «Acerca de» y luego «Buscar actualizaciones»."),
+    "Getteraid tells you about a new version when it opens. Press Update to install it. You can also press About, then Check for updates.": (
+        "Getteraid vous signale une nouvelle version à l’ouverture. Cliquez sur « Mettre à jour » pour l’installer. Vous pouvez aussi cliquer sur « À propos », puis sur « Rechercher des mises à jour ».",
+        "Getteraid te avisa al abrirse cuando hay una nueva versión. Pulsa «Actualizar» para instalarla. También puedes pulsar «Acerca de» y luego «Buscar actualizaciones»."),
     "How do I remove Getteraid?": ("Comment désinstaller Getteraid ?", "¿Cómo desinstalo Getteraid?"),
     "Uninstall it from Windows Settings, under Apps. Your downloads stay where they are.": (
         "Désinstallez-le depuis les Paramètres de Windows, dans Applications. Vos téléchargements restent à leur place.",
@@ -144,6 +144,25 @@ HISTORY = {
     "Fixed": ("Correction", "Corrección"),
     "Latest": ("Dernière version", "Última versión"),
     "What’s new in Getteraid for Windows.": ("Les nouveautés de Getteraid pour Windows.", "Novedades de Getteraid para Windows."),
+    "January 1, 2027": ("1er janvier 2027", "1 de enero de 2027"),
+    "Paste several links at once, one per line.": (
+        "Collez plusieurs liens à la fois, un par ligne.",
+        "Pega varios enlaces a la vez, uno por línea."),
+    "A finished playlist in the queue has a Sync button that downloads only what was added since. It works with YouTube, YouTube Music and Spotify playlists. If you remove the playlist from the queue, Getteraid forgets what it already has, but your files stay.": (
+        "Une playlist terminée dans la file a un bouton « Synchroniser », qui télécharge seulement ce qui a été ajouté depuis. Il fonctionne avec les playlists YouTube, YouTube Music et Spotify. Si vous retirez la playlist de la file, Getteraid oublie ce qu’il a déjà téléchargé, mais vos fichiers restent.",
+        "Una lista terminada en la cola tiene un botón «Sincronizar» que descarga solo lo que se añadió después. Funciona con listas de YouTube, YouTube Music y Spotify. Si quitas la lista de la cola, Getteraid olvida lo que ya descargó, pero tus archivos se conservan."),
+    "When it opens, Getteraid checks for new versions of itself, yt-dlp and spotDL. Press Update or Later. You can turn this off in About.": (
+        "À l’ouverture, Getteraid recherche les nouvelles versions de l’application, de yt-dlp et de spotDL. Choisissez « Mettre à jour » ou « Plus tard ». Vous pouvez désactiver cette recherche dans « À propos ».",
+        "Al abrirse, Getteraid busca nuevas versiones de la aplicación, de yt-dlp y de spotDL. Elige «Actualizar» o «Más tarde». Puedes desactivarlo en «Acerca de»."),
+    "What’s new in About opens these release notes.": (
+        "« Nouveautés », dans « À propos », ouvre ces notes de version.",
+        "«Novedades», en «Acerca de», abre estas notas de la versión."),
+    "A playlist no longer counts as failed because some of its videos are unavailable.": (
+        "Une playlist n’est plus marquée comme échouée parce que certaines de ses vidéos sont indisponibles.",
+        "Una lista ya no aparece como fallida porque algunos de sus vídeos no estén disponibles."),
+    "Your own list of subtitle languages now starts with English only, instead of English and French. Settings you already have stay the same.": (
+        "Votre propre liste de langues de sous-titres commence maintenant avec l’anglais seul, au lieu de l’anglais et du français. Vos réglages existants ne changent pas.",
+        "Tu propia lista de idiomas de subtítulos ahora empieza solo con inglés, en lugar de inglés y francés. Los ajustes que ya tienes no cambian."),
     "December 29, 2026": (
         "29 décembre 2026",
         "29 de diciembre de 2026"),
@@ -177,8 +196,9 @@ WINDOW = {
     "Check": ("Vérifier", "Buscar"),
     "English": ("Anglais", "Inglés"),   # subtitles
     "About": ("À propos", "Acerca de"),
-    "Paste a YouTube or Spotify link, or type a search": (
-        "Collez un lien YouTube ou Spotify, ou tapez une recherche", "Pega un enlace de YouTube o Spotify, o escribe una búsqueda"),
+    "Paste YouTube or Spotify links, one per line, or type a search": (
+        "Collez des liens YouTube ou Spotify, un par ligne, ou tapez une recherche",
+        "Pega enlaces de YouTube o Spotify, uno por línea, o escribe una búsqueda"),
     "Add": ("Ajouter", "Añadir"),
     "Max resolution": ("Résolution maximale", "Resolución máxima"),
     "Best available": ("La meilleure disponible", "La mejor disponible"),
@@ -306,7 +326,10 @@ if history[0]["version"] != manifest["version"]:
 def archive(page, language, number):
     def label(key):
         words = TEXT if key in TEXT else HISTORY
-        return escape(key if language == "en" else words[key][number])
+        text = key if language == "en" else words[key][number]
+        if language == "fr":  # Spaces that don't break, as on the French homepage
+            text = re.sub(r" (?=[?!:;»])", "\u00a0", text).replace("« ", "«\u00a0")
+        return escape(text)
 
     home = "/" if language == "en" else f"/{language}/"
     title = label("Release notes")

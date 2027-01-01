@@ -1,5 +1,36 @@
 [
   {
+    "version": "1.4.0",
+    "iso": "2027-01-01",
+    "date": "January 1, 2027",
+    "changes": [
+      [
+        "New",
+        "Paste several links at once, one per line."
+      ],
+      [
+        "New",
+        "A finished playlist in the queue has a Sync button that downloads only what was added since. It works with YouTube, YouTube Music and Spotify playlists. If you remove the playlist from the queue, Getteraid forgets what it already has, but your files stay."
+      ],
+      [
+        "New",
+        "When it opens, Getteraid checks for new versions of itself, yt-dlp and spotDL. Press Update or Later. You can turn this off in About."
+      ],
+      [
+        "New",
+        "What’s new in About opens these release notes."
+      ],
+      [
+        "Improved",
+        "A playlist no longer counts as failed because some of its videos are unavailable."
+      ],
+      [
+        "Improved",
+        "Your own list of subtitle languages now starts with English only, instead of English and French. Settings you already have stay the same."
+      ]
+    ]
+  },
+  {
     "version": "1.3.0",
     "iso": "2026-12-29",
     "date": "December 29, 2026",
